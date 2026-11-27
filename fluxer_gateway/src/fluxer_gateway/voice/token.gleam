@@ -95,7 +95,8 @@ fn fields(request: Request) -> List(#(String, Json)) {
     permission_fields(request.permissions),
     optional("token_nonce", request.nonce),
     optional("rtc_region", request.region),
-    p2p.token_fields(request.decision, request.country_code),
+    optional("country_code", request.country_code),
+    p2p.token_fields(request.decision),
   ])
 }
 

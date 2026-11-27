@@ -128,22 +128,13 @@ pub fn reports_rejection(reason: GatewayError) -> Bool {
   }
 }
 
-pub fn token_fields(
-  decision: Decision,
-  country_code: Option(String),
-) -> List(#(String, Json)) {
+pub fn token_fields(decision: Decision) -> List(#(String, Json)) {
   case decision {
-    P2p(role, count) -> {
-      let base = [
-        #("p2p", json.bool(True)),
-        #("p2p_initiator", json.bool(role == Initiator)),
-        #("p2p_participant_count", json.int(count)),
-      ]
-      case country_code {
-        Some(code) -> list.append(base, [#("country_code", json.string(code))])
-        None -> base
-      }
-    }
+    P2p(role, count) -> [
+      #("p2p", json.bool(True)),
+      #("p2p_initiator", json.bool(role == Initiator)),
+      #("p2p_participant_count", json.int(count)),
+    ]
     _ -> []
   }
 }
