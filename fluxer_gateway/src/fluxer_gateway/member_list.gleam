@@ -29,6 +29,7 @@ pub opaque type MemberList {
     guild: GuildId,
     tuning: Config,
     owner: Pid,
+    shared: Bool,
   )
 }
 
@@ -44,6 +45,16 @@ pub type MemberListError {
 pub type Lookup =
   fn(List(UserId)) -> List(#(UserId, BitArray, BitArray))
 
+pub type Wanted {
+  Fresh(
+    ref: SessionRef,
+    channel: ChannelId,
+    ranges: List(#(Int, Int)),
+    full: Bool,
+  )
+  Current(ref: SessionRef)
+}
+
 const max_events = 64
 
 pub fn new(
@@ -54,7 +65,14 @@ pub fn new(
 ) -> #(MemberList, CountsHandle) {
   let #(handle, counts) = create(guild, tuning, owner, perms)
   let created =
-    MemberList(handle:, sessions: sessions.new(), guild:, tuning:, owner:)
+    MemberList(
+      handle:,
+      sessions: sessions.new(),
+      guild:,
+      tuning:,
+      owner:,
+      shared: False,
+    )
   #(created, CountsHandle(counts))
 }
 
@@ -77,10 +95,33 @@ pub fn load(
   source: Snapshot,
 ) -> Result(Nil, MemberListError) {
   let loaded = ml_snapshot.to_native(source)
-  either(fn() { native.ml_load(members.handle, loaded) }, fn() {
-    native.ml_load_dirty(members.handle, loaded)
-  })
-  |> result.map_error(from_native_error)
+  use _ <- result.try(
+    either(fn() { native.ml_load(members.handle, loaded) }, fn() {
+      native.ml_load_dirty(members.handle, loaded)
+    })
+    |> result.map_error(from_native_error),
+  )
+  let modes =
+    [
+      #(ml_snapshot.diff_ops(source), native.SetDiffOps(True)),
+      #(members.shared, native.SetShareSyncs(True)),
+    ]
+    |> list.filter(pair.first)
+    |> list.map(pair.second)
+  case modes {
+    [] -> Ok(Nil)
+    _ ->
+      run(members, modes, [], fn(_) { [] })
+      |> result.replace(Nil)
+  }
+}
+
+pub fn share(members: MemberList) -> MemberList {
+  MemberList(..members, shared: True)
+}
+
+pub fn is_shared(members: MemberList) -> Bool {
+  members.shared
 }
 
 pub fn apply_timed(
@@ -93,11 +134,21 @@ pub fn apply_timed(
   case delta {
     None -> {
       sessions.forget_synced(members.sessions)
-      run(members, list.append(found, reenabled(found, [])), [], lookup)
+      run(
+        members,
+        list.append(found, reenabled(members, found, [])),
+        [],
+        lookup,
+      )
     }
     Some(delta) -> {
       let epoch = perms.delta_epoch(delta)
-      let synced = sessions.synced_at(members.sessions, epoch)
+      let synced = case list.any(found, is_view_gained) {
+        True ->
+          sessions.synced_at(members.sessions, epoch) |> sessions.settle_synced
+        False -> sessions.synced_at(members.sessions, epoch)
+      }
+      let gained = sessions.synced_seen(synced)
       let resynced = resync_events(members, delta)
       let retried = case resynced != [] || perms.delta_regained(delta) {
         True -> sessions.take_parked(members.sessions)
@@ -106,25 +157,23 @@ pub fn apply_timed(
       let wanted =
         found
         |> list.filter(fn(found) {
-          !already_synced(found, synced) && !covered(found, resynced)
+          !already_synced(members, found, gained) && !covered(found, resynced)
         })
         |> list.append(resynced)
-        |> list.append(reenabled(found, resynced))
+        |> list.append(reenabled(members, found, resynced))
         |> list.append(retried)
       let ran = run(members, wanted, perms.native_deltas(delta), lookup)
       park_gated(members, retried)
       use #(dispatches, timer) <- result.map(ran)
-      let keys = case list.all(wanted, is_view_gained) {
+      let kept = case list.all(wanted, is_view_gained) {
         True -> synced
-        False -> set.new()
+        False -> sessions.no_synced()
       }
       sessions.record_synced(
         members.sessions,
         epoch,
-        list.fold(dispatches, keys, fn(keys, dispatch) {
-          list.fold(dispatch.to, keys, fn(keys, ref) {
-            set.insert(keys, event.session_key(ref.id))
-          })
+        list.fold(dispatches, kept, fn(kept, dispatch) {
+          sessions.add_synced(kept, dispatch.subscribers)
         }),
       )
       #(dispatches, timer)
@@ -147,14 +196,24 @@ fn park_gated(members: MemberList, events: List(native.MlEvent)) -> Nil {
   })
 }
 
-fn already_synced(found: native.MlEvent, synced: Set(BitArray)) -> Bool {
+fn already_synced(
+  members: MemberList,
+  found: native.MlEvent,
+  synced: Set(Int),
+) -> Bool {
   case found {
-    native.ViewGained(session:, ..) -> set.contains(synced, session)
+    native.ViewGained(session:, ..) ->
+      set.size(synced) > 0
+      && case sessions.session_subscriber(members.sessions, session) {
+        Ok(subscriber) -> set.contains(synced, subscriber)
+        Error(Nil) -> False
+      }
     _ -> False
   }
 }
 
 fn reenabled(
+  members: MemberList,
   events: List(native.MlEvent),
   resynced: List(native.MlEvent),
 ) -> List(native.MlEvent) {
@@ -162,6 +221,7 @@ fn reenabled(
   case
     list.contains(events, native.SetUpdates(native.UpdatesOn))
     && !list.contains(resynced, all)
+    && !paces_reenable(members, events)
   {
     True -> [all]
     False -> []
@@ -245,8 +305,101 @@ pub fn subscribe(
   to_dispatches(members.sessions, found)
 }
 
+pub fn paces(members: MemberList, events: List(Event)) -> Bool {
+  paces_reenable(members, list.map(events, event.to_native))
+}
+
+fn paces_reenable(members: MemberList, events: List(native.MlEvent)) -> Bool {
+  members.shared
+  && list.contains(events, native.SetUpdates(native.UpdatesOn))
+  && !list.contains(events, native.SetUpdates(native.UpdatesOff))
+}
+
+pub fn subscribed_refs(members: MemberList) -> List(SessionRef) {
+  case query(members, native.Subscriptions) {
+    Ok(native.SubscriptionsReply(found)) ->
+      sessions.refs(
+        members.sessions,
+        list.map(found, fn(subscription) { subscription.subscriber }),
+      )
+    _ -> []
+  }
+}
+
+pub fn subscribe_many(
+  members: MemberList,
+  wanted: List(Wanted),
+  lookup: Lookup,
+) -> Result(List(Dispatch), MemberListError) {
+  let planned =
+    list.filter_map(wanted, fn(found) {
+      let key = event.session_key(found.ref.id)
+      let current = case query(members, native.SessionRanges(key)) {
+        Ok(native.RangesReply(Some(#(channel, [_, ..] as items)))) ->
+          Some(#(channel, items))
+        _ -> None
+      }
+      let token = sessions.subscriber(members.sessions, found.ref.id)
+      let user = id.user_id_to_int(found.ref.user)
+      case found, current {
+        Fresh(channel:, ranges:, full:, ..), _ -> {
+          let channel_int = id.channel_id_to_int(channel)
+          let wanted = ml_ranges.normalize(ml_ranges.parse_request(ranges))
+          let old = case current, full {
+            Some(#(held, items)), False if held == channel_int ->
+              ml_ranges.from_list(items)
+            _, _ -> ml_ranges.empty()
+          }
+          let ranges = ml_ranges.to_list(wanted)
+          Ok(#(
+            found.ref,
+            token,
+            native.Subscribe(
+              session: key,
+              subscriber: token,
+              user:,
+              channel: channel_int,
+              ranges:,
+              sync: ml_ranges.to_list(ml_ranges.to_sync(new: wanted, old:)),
+            ),
+          ))
+        }
+        Current(..), Some(#(channel, items)) ->
+          Ok(#(
+            found.ref,
+            token,
+            native.Subscribe(
+              session: key,
+              subscriber: token,
+              user:,
+              channel:,
+              ranges: items,
+              sync: items,
+            ),
+          ))
+        Current(..), None -> Error(Nil)
+      }
+    })
+  sessions.forget_synced(members.sessions)
+  list.each(planned, fn(found) {
+    let #(ref, token, _) = found
+    sessions.unpark(members.sessions, event.session_key(ref.id))
+    sessions.put(members.sessions, token, ref)
+  })
+  use #(found, _) <- result.map(apply(
+    members,
+    list.map(planned, fn(found) { found.2 }),
+    [],
+    lookup,
+  ))
+  to_dispatches(members.sessions, found)
+}
+
 pub fn rebind(members: MemberList, subscriber: SessionRef) -> Nil {
   sessions.rebind(members.sessions, subscriber)
+  let rebound = native.Rebound(event.session_key(subscriber.id))
+  let _ = run(members, [rebound], [], fn(_) { [] })
+  Nil
 }
 
 pub fn subscribed_channel(
@@ -315,7 +468,7 @@ pub fn native_handle(members: MemberList) -> native.MlHandle {
 
 pub fn release(members: MemberList) -> Nil {
   native.ml_release(members.handle)
-  sessions.delete(members.sessions)
+  sessions.forget_synced(members.sessions)
 }
 
 pub fn rebuild(
@@ -465,26 +618,18 @@ fn to_dispatches(
   table: SessionTable,
   found: List(native.MlDispatch),
 ) -> List(Dispatch) {
-  list.filter_map(found, to_dispatch(table, _))
-}
-
-fn to_dispatch(
-  table: SessionTable,
-  found: native.MlDispatch,
-) -> Result(Dispatch, Nil) {
-  let subscribers = case found.target {
-    native.ToSessions(subscribers) -> subscribers
-    native.ToSession(subscriber) -> [subscriber]
-  }
-  case sessions.refs(table, subscribers) {
-    [] -> Error(Nil)
-    refs ->
-      Ok(effects.Dispatch(
-        to: refs,
-        event: effects.event_name,
-        payload: raw_json.wrap(found.payload),
-      ))
-  }
+  list.map(found, fn(found) {
+    let subscribers = case found.target {
+      native.ToSessions(subscribers) -> subscribers
+      native.ToSession(subscriber) -> [subscriber]
+    }
+    effects.Dispatch(
+      subscribers:,
+      sessions: table,
+      event: effects.event_name,
+      payload: raw_json.wrap(found.payload),
+    )
+  })
 }
 
 fn timer_of(timer: native.TimerAction) -> Timer {

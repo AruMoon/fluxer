@@ -145,8 +145,13 @@ fn has_guild_context(event: String, facts: DispatchFacts) -> Bool {
 }
 
 fn ignored(state: State, event: String, facts: DispatchFacts) -> Bool {
-  set.contains(state.ignored, event)
-  && !{ event == "MESSAGE_CREATE" && is_mentioned(state, facts) }
+  let listed = case event {
+    "MESSAGE_REACTION_ADD_MANY" ->
+      set.contains(state.ignored, event)
+      || set.contains(state.ignored, "MESSAGE_REACTION_ADD")
+    _ -> set.contains(state.ignored, event)
+  }
+  listed && !{ event == "MESSAGE_CREATE" && is_mentioned(state, facts) }
 }
 
 fn is_mentioned(state: State, facts: DispatchFacts) -> Bool {
@@ -323,18 +328,34 @@ fn deliver(
   facts: DispatchFacts,
 ) -> State {
   let state = st.deliver(state, event, payload)
-  let state =
-    State(
-      ..state,
-      presence_view: presence_view.observe(state.presence_view, event, facts),
-    )
-  track_relations(state, event, facts)
+  let view = presence_view.observe(state.presence_view, event, facts)
+  let change =
+    relations.apply(state.relations, event, facts, st.user_int(state))
+  let state = case
+    view == state.presence_view && change.relations == state.relations
+  {
+    True -> state
+    False -> State(..state, presence_view: view, relations: change.relations)
+  }
+  follow_relations(state, event, facts, change)
 }
 
 fn track_relations(state: State, event: String, facts: DispatchFacts) -> State {
   let change =
     relations.apply(state.relations, event, facts, st.user_int(state))
-  let state = State(..state, relations: change.relations)
+  let state = case change.relations == state.relations {
+    True -> state
+    False -> State(..state, relations: change.relations)
+  }
+  follow_relations(state, event, facts, change)
+}
+
+fn follow_relations(
+  state: State,
+  event: String,
+  facts: DispatchFacts,
+  change: relations.Change,
+) -> State {
   let state = case event, facts.detail {
     "GUILD_DELETE", _ -> forget_deleted_guild(state, facts)
     "CHANNEL_CREATE", Channel(kind: Some(1), ..)

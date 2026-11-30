@@ -21,6 +21,7 @@ import {requireRequestClientIp} from '@app/api/utils/RequestClientIp';
 import {Validator} from '@app/api/Validator';
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {SudoVerificationSchema} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+import {TypingCooldownResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
 import {
 	ChannelIdMessageIdAttachmentIdParam,
 	ChannelIdMessageIdParam,
@@ -471,7 +472,7 @@ export function MessageController(app: HonoApp) {
 			security: ['botToken', 'bearerToken', 'sessionToken'],
 			tags: ['Channels', 'Messages'],
 			description:
-				'Deletes every message the caller has authored in the specified channel and in its threads, active and archived. When the channel is a thread, only that thread is cleared. Requires sudo mode verification. Returns 202 Accepted once matching messages have been removed.',
+				'Deletes every message the caller has authored in the specified channel and in its threads, active and archived. When the channel is a thread, only that thread is cleared. Requires sudo mode verification. Returns 202 Accepted and deletes the matching messages in the background.',
 		}),
 		async (ctx) => {
 			const user = ctx.get('user');
@@ -482,7 +483,7 @@ export function MessageController(app: HonoApp) {
 				.get('channelService')
 				.channelData.operations.getChannel({viewer: viewerFromCtx(ctx), userId, channelId});
 			await requireSudoMode(ctx, user, body);
-			await ctx.get('channelService').userMessageDeletion.deleteUserMessagesInScope(userId, {
+			await ctx.get('channelService').userMessageDeletion.enqueueDeleteUserMessagesInScope(userId, {
 				channelIds: [channelId],
 			});
 			return ctx.body(null, 202);
@@ -496,7 +497,7 @@ export function MessageController(app: HonoApp) {
 		OpenAPI({
 			operationId: 'indicate_typing',
 			summary: 'Indicate typing activity',
-			responseSchema: null,
+			responseSchema: TypingCooldownResponse,
 			statusCode: [200, 204],
 			security: ['botToken', 'bearerToken', 'sessionToken'],
 			tags: ['Channels', 'Messages'],

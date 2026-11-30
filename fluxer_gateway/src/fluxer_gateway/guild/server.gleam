@@ -36,6 +36,7 @@ import fluxer_gateway/guild/health
 import fluxer_gateway/guild/inbox.{type Control, type Handle, Handle}
 import fluxer_gateway/guild/init
 import fluxer_gateway/guild/join/admission.{type Gate}
+import fluxer_gateway/guild/list_pacer
 import fluxer_gateway/guild/maintenance
 import fluxer_gateway/guild/members
 import fluxer_gateway/guild/members/search
@@ -45,6 +46,7 @@ import fluxer_gateway/guild/presence/rows
 import fluxer_gateway/guild/push/dispatch as push_dispatch
 import fluxer_gateway/guild/push/engaged
 import fluxer_gateway/guild/query
+import fluxer_gateway/guild/reaction_fanout
 import fluxer_gateway/guild/remains.{type Remains}
 import fluxer_gateway/guild/requests
 import fluxer_gateway/guild/requests/online
@@ -61,6 +63,7 @@ import fluxer_gateway/guild/user_data
 import fluxer_gateway/guild/visitors
 import fluxer_gateway/guild/visitors/dispatch as visitor_dispatch
 import fluxer_gateway/guild/visitors/table as visitor_table
+import fluxer_gateway/guild/voice_fanout.{type Fanout}
 import fluxer_gateway/handoff/codec as handoff_codec
 import fluxer_gateway/handoff/move as handoff_move
 import fluxer_gateway/handoff/precopy
@@ -138,7 +141,13 @@ pub type StartArgs {
 type Mode {
   Serving
   Staged(move: MoveId, round: Int)
-  Frozen(move: MoveId, version: Int, epoch: Int, held: List(Message))
+  Frozen(
+    move: MoveId,
+    version: Int,
+    epoch: Int,
+    held: List(Message),
+    lists: list_pacer.Pacer,
+  )
   Handing(
     move: MoveId,
     version: Int,
@@ -154,6 +163,7 @@ type Timer {
   CountsRefresh
   AvailabilityRecheck
   DrainJoins
+  DrainLists
   PassiveSync
   Reconcile
   AutoStop(token: Int)
@@ -161,6 +171,8 @@ type Timer {
   FreezeDeadline(token: Int)
   ReleasePerms(stale: perms.Perms, since_ms: Int)
   AckMoves
+  FlushVoice
+  FlushReactions
 }
 
 type Copy {
@@ -207,6 +219,8 @@ type Server {
     mode: Mode,
     copy: Option(Copy),
     moves: List(#(SessionRef, Bool)),
+    voice_fanout: Fanout,
+    reaction_fanout: reaction_fanout.Fanout,
   )
 }
 
@@ -346,6 +360,8 @@ fn new_server(
     mode:,
     copy: None,
     moves: [],
+    voice_fanout: voice_fanout.new(),
+    reaction_fanout: reaction_fanout.new(),
   )
 }
 
@@ -518,6 +534,14 @@ fn handle_message(
   case message, server.mode {
     Moving(found), _ -> on_signal(server, found)
     Copying(request), _ -> on_copy(server, request)
+    Private(inbox.Disown), Serving
+    | Private(inbox.ResyncSessions(..)), Serving
+    -> next(run(server, message))
+    Private(inbox.Disown), _ -> actor.continue(server)
+    Private(inbox.ResyncSessions(reply)), _ -> {
+      process.send(reply, 0)
+      actor.continue(server)
+    }
     _, Staged(..) -> actor.continue(server)
     _, Serving -> next(run(server, message))
     _, Arriving(applied:, early:, stash:) ->
@@ -535,7 +559,8 @@ fn handle_message(
 fn run(server: Server, message: Message) -> Step {
   let occupied = occupancy(server.state)
   case route(server, message) {
-    Continue(next) -> settle_perms(after_route(catch_up_joined(next), occupied))
+    Continue(next) ->
+      settle_perms(schedule_lists(after_route(catch_up_joined(next), occupied)))
     other -> other
   }
 }
@@ -609,10 +634,21 @@ fn on_signal(server: Server, found: Signal) -> actor.Next(Server, Message) {
       process.send(reply, False)
       actor.continue(server)
     }
-    signal.Thaw(reply:), Frozen(held:, ..) -> {
+    signal.Thaw(reply:), Frozen(held:, lists:, ..) -> {
       process.send(reply, True)
       guild_metrics.enter(guild_metrics.Serving)
-      next(run_all(Server(..server, mode: Serving), list.reverse(held)))
+      count_lists(
+        list_pacer.queued_total,
+        list_pacer.pop(lists, list_pacer.size(lists)).1,
+      )
+      let server =
+        Server(
+          ..server,
+          mode: Serving,
+          state: guild_state.set_pacer(server.state, lists),
+        )
+        |> schedule_lists
+      next(run_all(server, list.reverse(held)))
     }
     signal.Thaw(reply:), _ -> {
       process.send(reply, False)
@@ -894,7 +930,10 @@ fn freeze(
   epoch: Epoch,
   reply: Subject(Result(BitArray, String)),
 ) -> Server {
-  let server = drain_joins(end_replay_wait(server))
+  let server =
+    flush_reactions(flush_voice(drain_joins(end_replay_wait(server))))
+  let lists = guild_state.pacer(server.state)
+  let #(server, queued) = take_lists(server)
   let server = case server.moves {
     [] -> server
     _ -> ack_moves(server)
@@ -921,7 +960,7 @@ fn freeze(
       sessions: guild_sessions.session_refs(guild_state.sessions(state)),
       threads: store.export_handoff(guild_state.threads(state)),
       voice:,
-      table: Some(guild_state.sessions(state)),
+      table: Some(guild_sessions.portable(guild_state.sessions(state))),
       staged:,
     )
   case
@@ -931,15 +970,59 @@ fn freeze(
       flush_broadcast(state)
       process.send(reply, Ok(bytes))
       guild_metrics.enter(guild_metrics.Frozen)
+      forward_lists(move, version, epoch.to_int(epoch), queued)
       Server(
         ..server,
-        mode: Frozen(move:, version:, epoch: epoch.to_int(epoch), held: []),
+        mode: Frozen(
+          move:,
+          version:,
+          epoch: epoch.to_int(epoch),
+          held: [],
+          lists:,
+        ),
       )
     }
     Error(_) -> {
       process.send(reply, Error("guild tail could not be encoded"))
-      server
+      with_state(server, guild_state.set_pacer(server.state, lists))
     }
+  }
+}
+
+fn forward_lists(
+  move: MoveId,
+  version: Int,
+  epoch: Int,
+  queued: List(list_pacer.Entry),
+) -> Nil {
+  list.each(queued, fn(found) {
+    list.each(list_pacer.requests(found), fn(request) {
+      forward(
+        move,
+        version,
+        epoch,
+        Public(core_guild.SessionOp(
+          found.ref,
+          session.LazyRequest(request.data),
+        )),
+      )
+    })
+  })
+  count_lists(list_pacer.served_total, queued)
+}
+
+fn count_lists(counter: String, entries: List(list_pacer.Entry)) -> Nil {
+  let units =
+    list.fold(entries, 0, fn(sum, found) {
+      let resync = case found.resync {
+        True -> 1
+        False -> 0
+      }
+      sum + list.length(found.requests) + resync
+    })
+  case units {
+    0 -> Nil
+    _ -> metrics.counter(counter, [], units)
   }
 }
 
@@ -991,11 +1074,11 @@ fn stub_dropped() -> Nil {
 
 fn hold_message(server: Server, message: Message) -> Server {
   case server.mode {
-    Frozen(move:, version:, epoch:, held:) -> {
+    Frozen(move:, version:, epoch:, held:, lists:) -> {
       forward(move, version, epoch, message)
       Server(
         ..server,
-        mode: Frozen(move:, version:, epoch:, held: [message, ..held]),
+        mode: Frozen(move:, version:, epoch:, held: [message, ..held], lists:),
       )
     }
     _ -> server
@@ -1205,6 +1288,17 @@ fn route(server: Server, message: Message) -> Step {
 }
 
 fn process_down(server: Server, monitor: process.Monitor) -> Server {
+  case send.broadcaster_down(server.state, monitor) {
+    Ok(state) -> with_state(server, state)
+    Error(Nil) ->
+      case push_dispatch.planner_down(guild_state.push(server.state), monitor) {
+        Ok(push) -> with_state(server, guild_state.set_push(server.state, push))
+        Error(Nil) -> session_down(server, monitor)
+      }
+  }
+}
+
+fn session_down(server: Server, monitor: process.Monitor) -> Server {
   let owner = case server.frozen {
     Some(frozen) -> hold.owner_down(frozen, monitor)
     None -> hold.NotOwner
@@ -1232,22 +1326,28 @@ fn with_state(server: Server, state: GuildState) -> Server {
 
 fn public(server: Server, request: GuildRequest) -> Server {
   case request {
-    core_guild.Join(join, reply) -> offer(server, join, reply)
-    core_guild.Leave(session_id, pid) ->
+    core_guild.Join(join, reply) ->
+      offer(settle_session(server, join.session.id), join, reply)
+    core_guild.Leave(session_id, pid) -> {
+      let server = settle_session(server, session_id)
       Server(
         ..with_state(server, connect.leave_owned(server.state, session_id, pid)),
         gate: admission.withdraw(server.gate, session_id, pid),
       )
       |> maybe_auto_stop
+    }
     core_guild.SessionOp(ref, op) -> session_op(server, ref, op)
     core_guild.MemberPresence(found) -> presence_update(server, found)
     core_guild.MemberUserUpdate(user_wire) ->
       member_user_update(server, user_wire)
     core_guild.SessionPushHold(session_id, hold) ->
-      push_hold(server, session_id, hold)
-    core_guild.UpdateDmPartners(session_id, partners) ->
+      push_hold(settle_session(server, session_id), session_id, hold)
+    core_guild.UpdateDmPartners(session_id, partners) -> {
+      let server = settle_session(server, session_id)
       with_state(server, dm_partners.update(server.state, session_id, partners))
+    }
     core_guild.DropMemberLists(session_id) -> {
+      let server = settle_session(server, session_id)
       case
         member_list.unsubscribe(
           guild_state.member_list(server.state),
@@ -1259,7 +1359,8 @@ fn public(server: Server, request: GuildRequest) -> Server {
       }
       server
     }
-    core_guild.SessionMoved(to, from) -> session_moved(server, to, from)
+    core_guild.SessionMoved(to, from) ->
+      session_moved(settle_session(server, from.id), to, from)
     core_guild.CountsQuery(user, reply) -> {
       let #(state, online_count) = online.mutual_online(server.state, user)
       process.send(
@@ -1330,6 +1431,14 @@ fn drain_joins(server: Server) -> Server {
   case batch {
     None -> settle_auto_stop(Server(..server, gate:, drain_scheduled: False))
     Some(found) -> {
+      let watched =
+        reaction_fanout.watch(
+          server.reaction_fanout,
+          server.state,
+          list.map(found.members, fn(waiting) {
+            session.session_id_to_string(waiting.request.session.id)
+          }),
+        )
       let #(state, gate) =
         list.fold(found.members, #(server.state, gate), fn(acc, waiting) {
           let #(state, gate) = acc
@@ -1353,7 +1462,14 @@ fn drain_joins(server: Server) -> Server {
       let finished = clock.monotonic_ms()
       guild_metrics.join_batch(finished - found.started_at)
       let gate = admission.batch_done(gate, found, finished)
-      drain_joins(Server(..server, state:, gate:))
+      let reactions =
+        reaction_fanout.settle(
+          server.reaction_fanout,
+          watched,
+          server.state,
+          state,
+        )
+      drain_joins(Server(..server, state:, gate:, reaction_fanout: reactions))
     }
   }
 }
@@ -1369,18 +1485,140 @@ fn session_op(server: Server, ref: SessionRef, op: session.ClientOp) -> Server {
           server
         }
       }
-    session.LazyRequest(_) -> {
+    session.LazyRequest(data) -> lazy_request(server, ref, op, data)
+    _ -> {
+      let server = settle_session(server, ref.id)
+      with_state(server, requests.handle(server.state, ref, op))
+    }
+  }
+}
+
+fn lazy_request(
+  server: Server,
+  ref: SessionRef,
+  op: session.ClientOp,
+  data: Dynamic,
+) -> Server {
+  let pacer = guild_state.pacer(server.state)
+  case
+    list_pacer.is_on(pacer)
+    && subscriptions.is_member_session(server.state, ref)
+  {
+    False -> {
       let started = clock.monotonic_ms()
-      let state = subscriptions.handle(server.state, ref, op)
+      let server = tracked(server, [ref], subscriptions.handle(_, ref, op))
       metrics.observe_ms(
-        "fluxer_gateway_guild_lazy_request_ms",
+        subscriptions.lazy_request_ms,
         [],
         clock.monotonic_ms() - started,
       )
-      with_state(server, state)
+      server
     }
-    _ -> with_state(server, requests.handle(server.state, ref, op))
+    True -> {
+      case list_pacer.push(pacer, ref, data, clock.monotonic_ms()) {
+        list_pacer.Queued(pacer) ->
+          with_state(server, guild_state.set_pacer(server.state, pacer))
+        list_pacer.ServeNow(pacer, entry) -> {
+          metrics.counter(list_pacer.overflow_total, [], 1)
+          serve_entries(server, pacer, [entry])
+        }
+      }
+    }
   }
+}
+
+fn settle_session(server: Server, session_id: SessionId) -> Server {
+  case list_pacer.take(guild_state.pacer(server.state), session_id) {
+    #(_, None) -> server
+    #(pacer, Some(entry)) -> serve_entries(server, pacer, [entry])
+  }
+}
+
+fn serve_entries(
+  server: Server,
+  pacer: list_pacer.Pacer,
+  entries: List(list_pacer.Entry),
+) -> Server {
+  tracked(server, list.map(entries, fn(found) { found.ref }), fn(state) {
+    subscriptions.serve(guild_state.set_pacer(state, pacer), entries)
+  })
+}
+
+fn tracked(
+  server: Server,
+  refs: List(SessionRef),
+  change: fn(GuildState) -> GuildState,
+) -> Server {
+  let watched =
+    reaction_fanout.watch(
+      server.reaction_fanout,
+      server.state,
+      list.map(refs, fn(ref) { session.session_id_to_string(ref.id) }),
+    )
+  let state = change(server.state)
+  Server(
+    ..server,
+    state:,
+    reaction_fanout: reaction_fanout.settle(
+      server.reaction_fanout,
+      watched,
+      server.state,
+      state,
+    ),
+  )
+}
+
+fn schedule_lists(server: Server) -> Server {
+  case list_pacer.schedule(guild_state.pacer(server.state)) {
+    #(_, False) -> server
+    #(pacer, True) -> {
+      process.send(server.timers, DrainLists)
+      with_state(server, guild_state.set_pacer(server.state, pacer))
+    }
+  }
+}
+
+fn drain_lists(server: Server) -> Server {
+  let state =
+    guild_state.set_pacer(
+      server.state,
+      list_pacer.ticked(guild_state.pacer(server.state)),
+    )
+  serve_lists(
+    with_state(server, state),
+    clock.monotonic_ms() + lists_slice_ms,
+    lists_slice_max,
+  )
+}
+
+const lists_slice_ms = 5
+
+const lists_slice_max = 512
+
+const lists_batch = 64
+
+fn serve_lists(server: Server, until: Int, left: Int) -> Server {
+  case left > 0 && clock.monotonic_ms() < until {
+    False -> server
+    True ->
+      case
+        list_pacer.pop(
+          guild_state.pacer(server.state),
+          int.min(lists_batch, left),
+        )
+      {
+        #(_, []) -> server
+        #(pacer, entries) ->
+          serve_entries(server, pacer, entries)
+          |> serve_lists(until, left - list.length(entries))
+      }
+  }
+}
+
+fn take_lists(server: Server) -> #(Server, List(list_pacer.Entry)) {
+  let pacer = guild_state.pacer(server.state)
+  let #(pacer, entries) = list_pacer.pop(pacer, list_pacer.size(pacer))
+  #(with_state(server, guild_state.set_pacer(server.state, pacer)), entries)
 }
 
 fn member_user_update(server: Server, user_wire: BitArray) -> Server {
@@ -1496,14 +1734,35 @@ fn remember_voice(server: Server) -> Server {
 fn run_voice(server: Server, effects: List(VoiceEffect)) -> Server {
   list.fold(effects, server, fn(acc, effect) {
     case effect {
-      guild_handler.Broadcast(event, payload, channel) -> {
-        dispatch.broadcast(acc.state, event, payload, channel)
-        acc
-      }
-      guild_handler.BroadcastMove(event, payload, left, from, to) -> {
-        dispatch.broadcast_move(acc.state, event, payload, left, from, to)
-        acc
-      }
+      guild_handler.Broadcast(_, payload, channel, source) ->
+        voice_fanout.broadcast(
+          acc.voice_fanout,
+          acc.state,
+          payload,
+          channel,
+          source,
+        )
+        |> held_voice(acc)
+      guild_handler.BroadcastMove(_, payload, left, from, to, source) ->
+        voice_fanout.broadcast_move(
+          acc.voice_fanout,
+          acc.state,
+          payload,
+          left,
+          from,
+          to,
+          source,
+        )
+        |> held_voice(acc)
+      guild_handler.ParticipantsBroadcast(_, payload, channel, source) ->
+        voice_fanout.participants(
+          acc.voice_fanout,
+          acc.state,
+          payload,
+          channel,
+          source,
+        )
+        |> held_voice(acc)
       guild_handler.SendToSession(session_id, event, payload) -> {
         send_to_session(acc.state, session_id, event, payload)
         acc
@@ -1512,14 +1771,67 @@ fn run_voice(server: Server, effects: List(VoiceEffect)) -> Server {
         send_error(acc.state, session_id, reason)
         acc
       }
-      guild_handler.VirtualAccessSet(user, channels) ->
+      guild_handler.VirtualAccessSet(user, channels) -> {
+        let acc = flush_reactions(acc)
         with_state(
           acc,
           model.set_virtual_access(acc.state, user, channels)
             |> dm_partners.reevaluate_user(user),
         )
+      }
     }
   })
+}
+
+fn hold_reaction(
+  server: Server,
+  held: Option(dispatch.HeldReaction),
+) -> Server {
+  case held {
+    None -> server
+    Some(found) -> {
+      let #(fanout, wanted) =
+        reaction_fanout.wants_tick(reaction_fanout.hold(
+          server.reaction_fanout,
+          found,
+        ))
+      case wanted {
+        True -> {
+          process.send_after(
+            server.timers,
+            reaction_fanout.interval_ms(),
+            FlushReactions,
+          )
+          Nil
+        }
+        False -> Nil
+      }
+      Server(..server, reaction_fanout: fanout)
+    }
+  }
+}
+
+fn flush_reactions(server: Server) -> Server {
+  let #(fanout, state) =
+    reaction_fanout.flush(server.reaction_fanout, server.state)
+  Server(..server, state:, reaction_fanout: fanout)
+}
+
+fn held_voice(pair: #(Fanout, GuildState), server: Server) -> Server {
+  let #(fanout, wanted) = voice_fanout.wants_tick(pair.0)
+  case wanted {
+    True -> {
+      process.send_after(server.timers, voice_fanout.interval_ms(), FlushVoice)
+      Nil
+    }
+    False -> Nil
+  }
+  Server(..server, state: pair.1, voice_fanout: fanout)
+}
+
+fn flush_voice(server: Server) -> Server {
+  let #(fanout, state) = voice_fanout.flush(server.voice_fanout, server.state)
+  Server(..server, state:, voice_fanout: fanout)
 }
 
 fn send_to_session(
@@ -1559,8 +1871,8 @@ fn private(server: Server, control: Control) -> Step {
       Continue(incoming(server, [#(event, payload)]))
     inbox.DispatchMany(events) -> Continue(incoming(server, events))
     inbox.Replay(events) ->
-      list.fold(events, server, fn(acc, pair) {
-        apply_event(acc, pair.0, pair.1, dispatch.replay_event)
+      list.fold(events, flush_reactions(server), fn(acc, pair) {
+        apply_event(acc, pair.0, pair.1, replayed)
       })
       |> end_replay_wait
       |> Continue
@@ -1582,17 +1894,18 @@ fn private(server: Server, control: Control) -> Step {
         }
       }
     inbox.Reload(loaded, reply) -> {
-      let step = reload(server, loaded)
+      let step = reload(flush_reactions(server), loaded)
       process.send(reply, Nil)
       step
     }
     inbox.Shutdown(reply) -> {
+      let server = flush_reactions(server)
       process.send(reply, Nil)
       guild_metrics.stopped("shutdown")
       Stop(server)
     }
     inbox.Freeze(owners, reply) -> {
-      let server = end_replay_wait(server)
+      let server = flush_reactions(flush_voice(end_replay_wait(server)))
       let #(moved, successor) = export_state(server.state)
       let token = server.next_token
       process.send_after(
@@ -1615,6 +1928,7 @@ fn private(server: Server, control: Control) -> Step {
         None -> Continue(server)
       }
     inbox.Moved(reply) -> {
+      let server = flush_reactions(server)
       let events = case server.frozen {
         Some(frozen) -> {
           hand_over_voice(frozen)
@@ -1633,6 +1947,22 @@ fn private(server: Server, control: Control) -> Step {
         )
       })
       guild_metrics.stopped("moved")
+      Stop(server)
+    }
+    inbox.ResyncSessions(reply) -> {
+      let #(state, count) = availability.resync_all(server.state)
+      process.send(reply, count)
+      Continue(with_state(server, state))
+    }
+    inbox.Disown -> {
+      let server = flush_reactions(server)
+      let guild = guild_state.guild_id(server.state)
+      guild_state.sessions(server.state)
+      |> guild_sessions.session_refs
+      |> list.each(fn(ref) {
+        control.guild_lost(ref, guild, int.random(down_jitter_ms()))
+      })
+      guild_metrics.stopped("unowned")
       Stop(server)
     }
     inbox.VoiceRpc(request) -> Continue(voice_request(server, request))
@@ -1779,7 +2109,39 @@ fn dispatch_event(server: Server, event: String, payload: Dynamic) -> Server {
         clock.monotonic_ms(),
       ),
     )
-  apply_event(server, event, payload, dispatch.handle_event)
+  let holds =
+    option.is_none(server.frozen)
+    && { event == "MESSAGE_REACTION_ADD" || event == "MESSAGE_REACTION_REMOVE" }
+    && reaction_fanout.applies(server.state)
+  case holds {
+    True -> apply_event(server, event, payload, dispatch.hold_event)
+    False -> {
+      let server = case
+        reaction_fanout.is_empty(server.reaction_fanout)
+        || reaction_fanout.keeps_order(server.state, event, payload)
+      {
+        True -> server
+        False -> flush_reactions(server)
+      }
+      apply_event(server, event, payload, live)
+    }
+  }
+}
+
+fn live(
+  state: GuildState,
+  event: String,
+  payload: Dynamic,
+) -> #(GuildState, Option(dispatch.HeldReaction)) {
+  #(dispatch.handle_event(state, event, payload), None)
+}
+
+fn replayed(
+  state: GuildState,
+  event: String,
+  payload: Dynamic,
+) -> #(GuildState, Option(dispatch.HeldReaction)) {
+  #(dispatch.replay_event(state, event, payload), None)
 }
 
 fn catch_up_joined(server: Server) -> Server {
@@ -1814,7 +2176,8 @@ fn apply_event(
   server: Server,
   event: String,
   payload: Dynamic,
-  handle: fn(GuildState, String, Dynamic) -> GuildState,
+  handle: fn(GuildState, String, Dynamic) ->
+    #(GuildState, Option(dispatch.HeldReaction)),
 ) -> Server {
   let server = case server.frozen {
     Some(frozen) ->
@@ -1823,19 +2186,19 @@ fn apply_event(
   }
   let old_facts = guild_state.facts(server.state)
   let role_users_before = changed_role_users(server.state, event, payload)
-  let state =
-    handle(server.state, event, payload)
-    |> maintenance.prune_member_subscriptions(event, payload)
+  let #(state, held) = handle(server.state, event, payload)
+  let state = maintenance.prune_member_subscriptions(state, event, payload)
   let state = case event {
     "GUILD_UPDATE" -> availability.transition(old_facts, state)
     "GUILD_MEMBER_ADD" | "GUILD_MEMBER_REMOVE" ->
-      maintenance.update_counts(state)
+      maintenance.membership_changed(state)
     _ -> state
   }
   let server =
     with_state(server, state)
     |> voice_after_event(event, payload, role_users_before)
     |> voice_after_availability(old_facts)
+    |> hold_reaction(held)
   case event {
     "GUILD_UPDATE" -> {
       schedule_recheck(server.state, server.timers)
@@ -2043,7 +2406,7 @@ fn reload(server: Server, loaded: Loaded) -> Step {
           let state = maintenance.prune_all(state)
           let state = availability.transition(old_facts, state)
           let update = guild_update_payload(state)
-          dispatch.broadcast(state, "GUILD_UPDATE", update, None)
+          let state = dispatch.broadcast(state, "GUILD_UPDATE", update, None)
           let state =
             visitor_dispatch.after(
               state,
@@ -2079,7 +2442,10 @@ fn guild_update_payload(state: GuildState) -> RawJson {
 fn tick(server: Server, timer: Timer) -> Step {
   case timer {
     DrainJoins -> Continue(drain_joins(server))
+    DrainLists -> Continue(drain_lists(server))
     AckMoves -> Continue(ack_moves(server))
+    FlushVoice -> Continue(flush_voice(server))
+    FlushReactions -> Continue(flush_reactions(server))
     ReleasePerms(stale:, since_ms:) -> {
       case push_busy(server.state, since_ms) {
         True -> {
