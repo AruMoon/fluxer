@@ -123,6 +123,13 @@ jobs:
       build-version: ${{ needs.meta.outputs.build_version }}
     secrets: inherit
 
+  build_stage_relay:
+    needs: meta
+    uses: ./.github/workflows/build-stage-relay.yaml
+    with:
+      build-version: ${{ needs.meta.outputs.build_version }}
+    secrets: inherit
+
   build_static:
     needs: meta
     uses: ./.github/workflows/build-static.yaml
