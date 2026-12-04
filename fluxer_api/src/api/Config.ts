@@ -497,9 +497,11 @@ export function buildAPIConfigFromMaster(master: MasterConfig): APIConfig {
 			supportAlertEmail: master.integrations.email.support_alert_email?.trim() || null,
 			appBaseUrl: resolveEmailAppBaseUrl(master),
 			smtp: master.integrations.email.smtp ? toSmtpConfig(master.integrations.email.smtp) : undefined,
+			outboxTemplates: master.integrations.email.outbox_templates ?? [],
 			fallback: master.integrations.email.fallback
 				? {
 						domains: master.integrations.email.fallback.domains,
+						failover: master.integrations.email.fallback.failover ?? false,
 						smtp: {
 							...toSmtpConfig(master.integrations.email.fallback.smtp),
 							headers: master.integrations.email.fallback.smtp.headers,
@@ -530,6 +532,8 @@ export function buildAPIConfigFromMaster(master: MasterConfig): APIConfig {
 			healthIntervalMs: master.integrations.voice.health_interval_ms ?? 15000,
 			participantSweepEnabled: master.integrations.voice.participant_sweep_enabled ?? true,
 			participantSweepDryRun: master.integrations.voice.participant_sweep_dry_run ?? true,
+			stageRelayUrl: master.integrations.voice.stage_relay_url,
+			stageRelaySecret: master.integrations.voice.stage_relay_secret,
 		},
 		stripe: {
 			enabled: master.integrations.stripe.enabled,
@@ -577,9 +581,15 @@ export function buildAPIConfigFromMaster(master: MasterConfig): APIConfig {
 						gift1YearInr: master.integrations.stripe.prices.gift_1_year_inr,
 						gift1YearPln: master.integrations.stripe.prices.gift_1_year_pln,
 						gift1YearTry: master.integrations.stripe.prices.gift_1_year_try,
+						gift6MonthUsd: master.integrations.stripe.prices.gift_6_month_usd,
+						gift6MonthEur: master.integrations.stripe.prices.gift_6_month_eur,
+						gift6MonthDkk: master.integrations.stripe.prices.gift_6_month_dkk,
+						gift6MonthNok: master.integrations.stripe.prices.gift_6_month_nok,
+						gift6MonthSek: master.integrations.stripe.prices.gift_6_month_sek,
 					}
 				: undefined,
 			legacyPrices: master.integrations.stripe.legacy_prices,
+			giftMaxQuantity: master.integrations.stripe.gift_max_quantity,
 		},
 		cachePurge: {
 			adapter: master.integrations.cache_purge.adapter,
@@ -739,6 +749,7 @@ export function buildAPIConfigFromMaster(master: MasterConfig): APIConfig {
 				lifecycle: apiWorkerConfig?.lane_concurrency_overrides?.lifecycle,
 				batch: apiWorkerConfig?.lane_concurrency_overrides?.batch,
 				crosspost: apiWorkerConfig?.lane_concurrency_overrides?.crosspost,
+				email: apiWorkerConfig?.lane_concurrency_overrides?.email,
 			},
 		},
 	};

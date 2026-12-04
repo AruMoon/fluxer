@@ -145,15 +145,3 @@ jobs:
             "${IMAGE}:${VERSION}-amd64" \
             "${IMAGE}:${VERSION}-arm64"
           docker buildx imagetools inspect "${IMAGE}:${VERSION}"
-
-      - name: Advance moving image tags
-        env:
-          MOVING_TAGS: v1,latest
-          VERSION: ${{ needs.meta.outputs.build_version }}
-        run: >-
-          tools/ci/run.sh image-set
-          promote
-          --component "${{ inputs.image }}"
-          --build-version "${VERSION}"
-          --registry "ghcr.io/${{ env.GHCR_OWNER }}"
-          --moving-tags "${MOVING_TAGS}"

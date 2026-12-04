@@ -183,6 +183,11 @@ msgstr "{actor} je promijenio/la nadjačavanja dopuštenja kanala s poveznicom {
 msgid "{actor} changed the permission overrides of the media channel {channel}"
 msgstr "{actor} je promijenio/la nadjačavanja dopuštenja medijskog kanala {channel}"
 
+#. Activity log summary for an older entry that only recorded that the permission overrides of a stage channel were changed, without saying which. A permission override is a channel-level exception to the permissions of a role or member. Use the same word for override as the channel permissions settings, such as Add override. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} changed the permission overrides of the stage channel {channel}"
+msgstr ""
+
 #. Activity log summary for an older entry that only recorded that the permission overrides of a text channel were changed, without saying which. A permission override is a channel-level exception to the permissions of a role or member. It allows or denies chosen permissions in one channel or category only. Use the same word for override as the channel permissions settings, such as Add override. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
 msgid "{actor} changed the permission overrides of the text channel {channel}"
@@ -292,6 +297,16 @@ msgstr "{actor} je stvorio/la medijski kanal {channel} u kategoriji {category}"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
 msgid "{actor} created the role {role}"
 msgstr "{actor} je stvorio/la ulogu {role}"
+
+#. Activity log summary when a stage channel was created. A stage channel is a voice channel where a few speakers talk to a large audience. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} created the stage channel {channel}"
+msgstr ""
+
+#. Activity log summary when a stage channel was created inside a category. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name. {category} is the category that holds it, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} created the stage channel {channel} in {category}"
+msgstr ""
 
 #. Activity log summary when a text channel was created. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the new channel, shown as a channel chip with its name.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
@@ -418,6 +433,11 @@ msgstr "{actor} je izbrisao/la medijski kanal {channel}"
 msgid "{actor} deleted the role {role}"
 msgstr "{actor} je izbrisao/la ulogu {role}"
 
+#. Activity log summary when a stage channel was deleted. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the deleted channel, shown as a channel chip with the name it had.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} deleted the stage channel {channel}"
+msgstr ""
+
 #. Activity log summary for a sticker that was deleted from the community. {actor} is the member who deleted it, shown as a clickable user chip, or the word System. {name} is the name of the deleted sticker, shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} deleted the sticker {name}"
@@ -467,6 +487,11 @@ msgstr "{actor} se isključio/la iz kanala {channel}"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "{actor} disconnected from voice"
 msgstr "{actor} se isključio/la iz glasovnog kanala"
+
+#. Activity log summary when a stage was ended. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} ended the stage in {channel}"
+msgstr ""
 
 #. Activity log summary when a member followed an announcement channel, so messages published there are now copied into a channel of this community. {actor} is the member who followed it, shown as a clickable user chip, or the word System. {channel} is the channel in this community that receives the copies, shown as a channel chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -673,6 +698,11 @@ msgstr "{actor} je preimenovao/la medijski kanal {oldName} u {newName}"
 msgid "{actor} renamed the role {oldName} to {newName}"
 msgstr "{actor} je preimenovao/la ulogu {oldName} u {newName}"
 
+#. Activity log summary when the only change to a stage channel was its name. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {oldName} is the name before the change and {newName} the name after, both shown in bold. The app adds the bold, so do not add ** or <b>.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} renamed the stage channel {oldName} to {newName}"
+msgstr ""
+
 #. Activity log summary for a sticker that got a new name and no other change. Only the name changed. The sticker was not replaced with a different one. {actor} is the member who renamed it, shown as a clickable user chip, or the word System. {oldName} is the previous sticker name and {newName} is the new one, both shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} renamed the sticker {oldName} to {newName}"
@@ -747,6 +777,11 @@ msgstr "{actor} je postavio/la zamjenice svog profila u zajednici na {text}"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "{actor} set their nickname to {nick}"
 msgstr "{actor} je postavio/la svoj nadimak na {nick}"
+
+#. Activity log summary when a stage was started. A stage is a live event in a stage channel where a few speakers talk to a large audience. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} started the stage in {channel}"
+msgstr ""
 
 #. Activity log summary when a thread was created. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the thread, shown as a channel chip with its name.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogThreadPresentation.ts
@@ -888,6 +923,16 @@ msgstr "{actor} je ažurirao/la ulogu {role}"
 msgid "{actor} updated the roles of {target}"
 msgstr "{actor} je ažurirao/la uloge korisnika {target}"
 
+#. Activity log summary when settings of a stage channel were changed. The changes are listed as detail rows below it. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
+msgid "{actor} updated the stage channel {channel}"
+msgstr ""
+
+#. Activity log summary when a live stage was changed, for example its topic. The changes are listed as detail rows below it. {actor} is the member who made the change, shown as a clickable user chip, or the word System. {channel} is the stage channel, shown as a channel chip with its name.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "{actor} updated the stage in {channel}"
+msgstr ""
+
 #. Activity log summary for a sticker that was edited. The changes are listed as detail lines below it. {actor} is the member who edited it, shown as a clickable user chip, or the word System. {name} is the sticker name, shown in bold. The app adds the bold, so do not add ** or <b>.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogExpressionMessageMessages.ts
 msgid "{actor} updated the sticker {name}"
@@ -1026,6 +1071,11 @@ msgstr "{appName} će se ponovno učitati kako bi dovršio ažuriranje."
 msgid "{appName} will restart to finish updating."
 msgstr "{appName} će se ponovno pokrenuti kako bi dovršio ažuriranje."
 
+#. Screen reader announcement when a message in a channel the reader is not looking at mentions them. authorName is who sent it, channelName is the channel name without a hash sign, messageText is a short preview of the message.
+#: src/features/ui/state/Notification.ts
+msgid "{authorName} mentioned you in {channelName}: {messageText}"
+msgstr ""
+
 #. TTS sentence spoken for a normal message. {authorName} is the author display name, {formatted} is the speakable message body.
 #: src/features/voice/utils/TtsTextFormatter.ts
 msgid "{authorName} said: {formatted}"
@@ -1047,6 +1097,11 @@ msgstr "{authorName} je poslao/la ugrađeni sadržaj"
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "{authorName}:"
 msgstr "{authorName}:"
+
+#. Screen reader announcement for one new message in the open channel. authorName is who sent it, messageText is a short preview of the message.
+#: src/features/channel/components/NewMessageAnnouncer.tsx
+msgid "{authorName}: {messageText}"
+msgstr ""
 
 #. Confirmation body when the recipient prefers no @mention on replies but the user enabled it. authorNickname is the recipient display name. The @ character is literal.
 #: src/features/channel/components/ChannelReplyBar.tsx
@@ -1184,6 +1239,11 @@ msgstr "{count, plural, one {{countLabel} tjedan} few {{countLabel} tjedna} othe
 msgid "{count, plural, one {{countLabel} year} other {{countLabel} years}}"
 msgstr "{count, plural, one {{countLabel} godina} few {{countLabel} godine} other {{countLabel} godina}}"
 
+#. Option in the send dialog for one gift length. duration is the gift length such as "1 month of Plutonium" and count is how many gifts of that length are waiting to be sent.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "{count, plural, one {{duration}, # ready} other {{duration}, # ready}}"
+msgstr ""
+
 #: src/features/channel/components/channel_header_components/developer_tools/StateSummaryMenu.tsx
 msgid "{count, plural, one {# active override} other {# active overrides}}"
 msgstr "{count, plural, one {# aktivno nadjačavanje} few {# aktivna nadjačavanja} other {# aktivnih nadjačavanja}}"
@@ -1196,6 +1256,11 @@ msgstr "{count, plural, one {# aktivna pretplata} few {# aktivne pretplate} othe
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperOptionLabels.ts
 msgid "{count, plural, one {# attachment} other {# attachments}}"
 msgstr "{count, plural, one {# privitak} few {# privitka} other {# privitaka}}"
+
+#. Screen reader fragment listing the files attached to a message. count is the number of files, fileNames is a comma separated list of their names or descriptions.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# attachment} other {# attachments}}: {fileNames}"
+msgstr ""
 
 #. Read out by screen readers while typing in the badge filter of the "Badges" profile settings, with the number of badges that match.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
@@ -1262,6 +1327,21 @@ msgstr "{count, plural, one {# poklon} few {# poklona} other {# poklona}}"
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr "{count, plural, one {# slika} few {# slike} other {# slika}}"
 
+#. Number of people in the audience of a stage channel. Shown under the stage topic and in the channel list. In very large stages that you have not opened, the server rounds it, so it can be a round figure like 1,200.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# in audience} other {# in audience}}"
+msgstr ""
+
+#. Screen reader fragment for link previews (embeds) without a title on a message. count is the number.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# link preview} other {# link previews}}"
+msgstr ""
+
+#. Title of the gift send dialog after several gift links were made at once. The links are listed under it.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "{count, plural, one {# link ready} other {# links ready}}"
+msgstr ""
+
 #. Status under the forum search box once results are in.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "{count, plural, one {# matching post} other {# matching posts}}"
@@ -1299,6 +1379,11 @@ msgstr "{count, plural, one {# zajednička zajednica} few {# zajedničke zajedni
 msgid "{count, plural, one {# new message} other {# new messages}}"
 msgstr "{count, plural, one {# nova poruka} few {# nove poruke} other {# novih poruka}}"
 
+#. Screen reader announcement when several new messages arrive in the open channel at once. count is how many, authorName and messageText describe the newest one.
+#: src/features/channel/components/NewMessageAnnouncer.tsx
+msgid "{count, plural, one {# new message} other {# new messages}}, latest from {authorName}: {messageText}"
+msgstr ""
+
 #. Short label in the footer of a forum post card, meaning "# new messages". count is the number of unread messages. Keep it as short as possible. It shares one line with the message count and the time.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgctxt "forum-card-footer"
@@ -1318,6 +1403,11 @@ msgstr "{count, plural, one {# drugi} few {# druga} other {# drugih}}"
 msgid "{count, plural, one {# participant in call} other {# participants in call}}"
 msgstr "{count, plural, one {# sudionik u pozivu} few {# sudionika u pozivu} other {# sudionika u pozivu}}"
 
+#. Shown under the channel name before joining a live stage when two or more people are on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# person is speaking.} other {# people are speaking.}}"
+msgstr ""
+
 #. Label on the collapsed block in the message list that hides suspected spam. count is how many messages are hidden; clicking the label reveals them.
 #: src/features/channel/components/BlockedMessageGroups.tsx
 msgid "{count, plural, one {# potential spammer message} other {# potential spammer messages}}"
@@ -1332,6 +1422,11 @@ msgstr "{count, plural, one {# reakcija} few {# reakcije} other {# reakcija}}"
 msgid "{count, plural, one {# reactor} other {# reactors}}"
 msgstr "{count, plural, one {# korisnik} few {# korisnika} other {# korisnika}}"
 
+#. Line on a gift length in the gift inventory. count is how many gifts of that length are waiting to be sent.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "{count, plural, one {# ready} other {# ready}}"
+msgstr ""
+
 #: src/features/channel/components/channel_header_components/developer_tools/MockingMenu.tsx
 msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, one {# sekunda} few {# sekunde} other {# sekundi}}"
@@ -1340,6 +1435,16 @@ msgstr "{count, plural, one {# sekunda} few {# sekunde} other {# sekundi}}"
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{count, plural, one {# space} other {# spaces}}"
 msgstr "{count, plural, one {# razmak} few {# razmaka} other {# razmaka}}"
+
+#. Number of people on stage in a live stage channel. Shown under the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count, plural, one {# speaking} other {# speaking}}"
+msgstr ""
+
+#. Screen reader fragment listing the stickers on a message. count is the number of stickers, stickerNames is a comma separated list of their names.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{count, plural, one {# sticker} other {# stickers}}: {stickerNames}"
+msgstr ""
 
 #. Screen-reader live-region announcement listing the number of message search suggestions. Preserve {count}; it is inserted by code.
 #: src/features/channel/components/message_search_bar/MessageSearchBar.tsx
@@ -1397,6 +1502,11 @@ msgstr "{count, plural, one {# g.} few {# g.} other {# g.}}"
 msgid "{count, plural, one {+# more badge, show all} other {+# more badges, show all}}"
 msgstr "{count, plural, one {+# značka, prikaži sve} few {+# značke, prikaži sve} other {+# znački, prikaži sve}}"
 
+#. Checkout button in the gift purchase dialog when more than one gift is chosen. count is 2 or more and total is the formatted price of all of them.
+#: src/features/premium/components/modals/GiftPlutoniumModal.tsx
+msgid "{count, plural, one {Buy # gift for {total}} other {Buy # gifts for {total}}}"
+msgstr ""
+
 #. Short muted line under a row of Operator Passes in the Operator Pass settings. {numbers} is the six-digit number of the certificate page of each pass in the row, such as 000123 or 000123, 000124. {count} is how many numbers there are. Use the usual abbreviation for number in your language, as on a certificate.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "{count, plural, one {Certificate No. {numbers}} other {Certificate Nos. {numbers}}}"
@@ -1442,9 +1552,24 @@ msgstr "{count, plural, one {Pridruži se videopozivu (# sudionik)} few {Pridru�
 msgid "{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}"
 msgstr "{count, plural, one {Nastavi gledati # prijenos i dodaj ovaj} few {Nastavi gledati # prijenosa i dodaj ovaj} other {Nastavi gledati # prijenosa i dodaj ovaj}}"
 
+#. Button in the gift send dialog that makes one link for each of the chosen number of gifts.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "{count, plural, one {Make # link} other {Make # links}}"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/AuthorizedAppsTab.tsx
 msgid "{count, plural, one {Revoke # app} other {Revoke # apps}}"
 msgstr "{count, plural, one {Opozovi # aplikaciju} few {Opozovi # aplikacije} other {Opozovi # aplikacija}}"
+
+#. Question in the bar above the message box after buying a gift from a group or community channel. count is how many gifts were bought, length is the gift length like 1 month.
+#: src/features/gift/components/ChatGiftSendBar.tsx
+msgid "{count, plural, one {Send your {length} gift here?} other {Send your # gifts here?}}"
+msgstr ""
+
+#. Question in the bar above the message box after buying a gift from a direct message. count is how many gifts were bought, length is the gift length like 1 month, name is the display name of the other person.
+#: src/features/gift/components/ChatGiftSendBar.tsx
+msgid "{count, plural, one {Send your {length} gift to {name}?} other {Send your # gifts to {name}?}}"
+msgstr ""
 
 #: src/features/app/components/layout/GroupedVoiceParticipant.tsx
 msgid "{count, plural, one {Show # device} other {Show # devices}}"
@@ -1483,6 +1608,14 @@ msgid "{count, plural, one {You're already connected to this voice channel from 
 msgstr "{count, plural, one {Već ste povezani na ovaj glasovni kanal s # drugog uređaja. Što želite učiniti?} few {Već ste povezani na ovaj glasovni kanal s # druga uređaja. Što želite učiniti?} other {Već ste povezani na ovaj glasovni kanal s # drugih uređaja. Što želite učiniti?}}"
 
 #: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
+msgid "{count, plural, one {You're already in this stage on # other device. What would you like to do?} other {You're already in this stage on # other devices. What would you like to do?}}"
+msgstr ""
+
+#: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
+msgid "{count, plural, one {You're already in this stage on another device. Switch to this device or cancel.} other {You're already using all # allowed connections for this stage. Switch to this device or cancel.}}"
+msgstr ""
+
+#: src/features/voice/components/alerts/VoiceConnectionConfirmModal.tsx
 msgid "{count, plural, one {You're already using the one allowed connection for this voice channel. Switch to this device or cancel.} other {You're already using all # allowed connections for this voice channel. Switch to this device or cancel.}}"
 msgstr "{count, plural, one {Već koristite jednu dopuštenu vezu za ovaj glasovni kanal. Prebacite se na ovaj uređaj ili odustanite.} few {Već koristite sve # dopuštene veze za ovaj glasovni kanal. Prebacite se na ovaj uređaj ili odustanite.} other {Već koristite svih # dopuštenih veza za ovaj glasovni kanal. Prebacite se na ovaj uređaj ili odustanite.}}"
 
@@ -1498,6 +1631,11 @@ msgstr "{count, plural, one {Dosegli ste najveći broj zajednica kojima se može
 #: src/features/premium/components/operator_pass/checkout/OperatorPassPriceBlock.tsx
 msgid "{count} × {price}, including tax, paid once."
 msgstr "{count} × {price}, s porezom, plaća se jednokratno."
+
+#. Character counter next to the stage topic field. {count} is the current length and {max} the limit.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{count}/{max}"
+msgstr ""
 
 #. Custom status clear-time label. dayLabel is a relative day such as "today" or a formatted date; timeString is the localized time.
 #: src/features/user/components/modals/CustomStatusModal.tsx
@@ -1559,20 +1697,40 @@ msgstr "{duration} ispred vas"
 msgid "{duration} behind you"
 msgstr "{duration} iza vas"
 
+#. Short gift length in the gift list, where every gift is Plutonium.
+#: src/features/gift/utils/GiftUtils.ts
+msgid "{durationQuantity, plural, one {# day} other {# days}}"
+msgstr ""
+
 #. Gift duration label. PREMIUM_PRODUCT_NAME is the paid plan name.
 #: src/features/gift/utils/GiftUtils.ts
 msgid "{durationQuantity, plural, one {# day} other {# days}} of {premiumProductName}"
 msgstr "{durationQuantity, plural, one {# dan} few {# dana} other {# dana}} pretplate na {premiumProductName}"
+
+#. Short gift length in the gift list, where every gift is Plutonium.
+#: src/features/gift/utils/GiftUtils.ts
+msgid "{durationQuantity, plural, one {# month} other {# months}}"
+msgstr ""
 
 #. Gift duration label. PREMIUM_PRODUCT_NAME is the paid plan name.
 #: src/features/gift/utils/GiftUtils.ts
 msgid "{durationQuantity, plural, one {# month} other {# months}} of {premiumProductName}"
 msgstr "{durationQuantity, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}} pretplate na {premiumProductName}"
 
+#. Short gift length in the gift list, where every gift is Plutonium.
+#: src/features/gift/utils/GiftUtils.ts
+msgid "{durationQuantity, plural, one {# week} other {# weeks}}"
+msgstr ""
+
 #. Gift duration label. PREMIUM_PRODUCT_NAME is the paid plan name.
 #: src/features/gift/utils/GiftUtils.ts
 msgid "{durationQuantity, plural, one {# week} other {# weeks}} of {premiumProductName}"
 msgstr "{durationQuantity, plural, one {# tjedan} few {# tjedna} other {# tjedana}} pretplate na {premiumProductName}"
+
+#. Short gift length in the gift list, where every gift is Plutonium.
+#: src/features/gift/utils/GiftUtils.ts
+msgid "{durationQuantity, plural, one {# year} other {# years}}"
+msgstr ""
 
 #. Gift duration label. PREMIUM_PRODUCT_NAME is the paid plan name.
 #: src/features/gift/utils/GiftUtils.ts
@@ -1595,6 +1753,11 @@ msgstr "{eightHours} sati"
 #: src/features/messaging/components/markdown/renderers/EmojiRenderer.tsx
 msgid "{emojiName} (failed to load)"
 msgstr "{emojiName} (učitavanje nije uspjelo)"
+
+#. Screen reader fragment for one reaction on a message, such as "thumbsup, 2 reactions". emojiName is the emoji name, count is how many people reacted with it.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "{emojiName}, {count, plural, one {# reaction} other {# reactions}}"
+msgstr ""
 
 #. Short label in the shared app message reactions content. Preserve placeholders {emojiName}, {reactionCountText}; they are inserted by code.
 #: src/features/app/components/shared/MessageReactionsContent.tsx
@@ -1630,6 +1793,16 @@ msgstr "Datoteka {extension}"
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{fifteenMinutes} minutes"
 msgstr "{fifteenMinutes} minuta"
+
+#. Shown before joining a live stage when two people are on stage. The placeholders are their display names.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{first} and {second} are speaking"
+msgstr ""
+
+#. Shown before joining a live stage when three or more people are on stage. The placeholders are the first two display names and how many more speakers there are.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{first}, {second} and {count, plural, one {# other} other {# others}} are speaking"
+msgstr ""
 
 #. Short label in the sidebar navigation guild folder item. Preserve {folderName}; it is inserted by code.
 #: src/features/app/components/layout/sidebar_nav/GuildFolderItem.tsx
@@ -1770,25 +1943,10 @@ msgstr "Zastava: {languageName}"
 msgid "{length, plural, one {# app} other {# apps}}"
 msgstr "{length, plural, one {# aplikacija} few {# aplikacije} other {# aplikacija}}"
 
-#. Screen-reader fragment listing multiple attachments on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# attachment} other {# attachments}}"
-msgstr "{length, plural, one {# privitak} few {# privitka} other {# privitaka}}"
-
 #. Summary chip text in the mobile channel search sheet when more than one channel is selected. length is the count.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 msgid "{length, plural, one {# channel} other {# channels}}"
 msgstr "{length, plural, one {# kanal} few {# kanala} other {# kanala}}"
-
-#. Screen-reader fragment listing multiple embeds on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# embed} other {# embeds}}"
-msgstr "{length, plural, one {# ugrađeni sadržaj} few {# ugrađena sadržaja} other {# ugrađenih sadržaja}}"
-
-#. Screen-reader fragment listing multiple stickers on a message. length is the count.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "{length, plural, one {# sticker} other {# stickers}}"
-msgstr "{length, plural, one {# naljepnica} few {# naljepnice} other {# naljepnica}}"
 
 #. Summary chip text in the mobile channel search sheet when multiple content types are selected. length is the count.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
@@ -1804,6 +1962,31 @@ msgstr "{length, plural, one {# korisnik} few {# korisnika} other {# korisnika}}
 #: src/features/voice/components/voice_participant_tile/shared.ts
 msgid "{length, plural, one {# watching} other {# watching}}"
 msgstr "{length, plural, one {# gledatelj} few {# gledatelja} other {# gledatelja}}"
+
+#. Accessible name of one option in the gift length select, such as "1 year for $49.99". length is the gift length and price is a formatted price.
+#: src/features/premium/components/modals/GiftPlutoniumModal.tsx
+msgid "{length} for {price}"
+msgstr ""
+
+#. Title of the action sheet for a sent gift that one person can claim. length is the gift length, like 1 month. userTag is the display name of that person.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "{length} for {userTag}"
+msgstr ""
+
+#. Title of the action sheet for a sent gift that only members of one community can claim. length is the gift length, like 1 month. communityName is the community name.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "{length} for members of {communityName}"
+msgstr ""
+
+#. Title of the action sheet for gifts that wait to be sent. length is the gift length, like 1 month. count is how many gifts of that length are waiting to be sent.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "{length}, {count, plural, one {# ready} other {# ready}}"
+msgstr ""
+
+#. Title of the action sheet for a sent gift that anyone with the link can claim. length is the gift length, like 1 month.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "{length}, anyone with the link"
+msgstr ""
 
 #. Tooltip of the line and column button in the status bar of the quick CSS editor.
 #: src/features/theme_settings/components/QuickCssStatusBar.tsx
@@ -1880,15 +2063,50 @@ msgstr "{months, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}}"
 msgid "{name} ({host})"
 msgstr "{name} ({host})"
 
+#. Says who is speaking on the live stage card above the channel list. The placeholder is the first speaker, the count is how many more people are speaking.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} and {count, plural, one {# other} other {# others}}"
+msgstr ""
+
 #. Default name for a role created by duplicating another role in the community roles settings tab. {name} is the source role name; translate the whole label so "copy" can move or inflect as the language needs.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
 msgid "{name} copy"
 msgstr "Kopija {name}"
 
+#. Shown under the channel name before joining a live stage when one person is on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} is currently speaking."
+msgstr ""
+
 #. Title of the last setup wizard screen. name is the instance name.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "{name} is ready"
 msgstr "Instanca {name} je spremna"
+
+#. Shown before joining a live stage when one person is on stage. The placeholder is their display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name} is speaking"
+msgstr ""
+
+#. Accessible label of a person in the stage audience who asked to speak. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, hand raised"
+msgstr ""
+
+#. Accessible label of a person in the stage audience who was invited to speak and has not answered. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, invited to speak"
+msgstr ""
+
+#. Accessible label of a speaker tile in a stage. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, speaker"
+msgstr ""
+
+#. Accessible label of a muted speaker tile in a stage. The placeholder is the display name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "{name}, speaker, muted"
+msgstr ""
 
 #. Time window preset label for a single-hour interval. The number is interpolated.
 #: src/features/app/config/TimeWindowPresets.ts
@@ -2292,6 +2510,11 @@ msgstr "{renderedOnlineCount} na mreži"
 msgid "{renderedPresenceCount} online"
 msgstr "{renderedPresenceCount} na mreži"
 
+#. Shown under the list of new gift links when fewer gifts were ready to send than the number chosen, for example because some were sent from another device.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "{requested, plural, one {You chose # gift, but fewer were ready.} other {You chose # gifts, but fewer were ready.}}"
+msgstr ""
+
 #: src/features/voice/utils/noise_suppression/NoiseSuppressionLabels.ts
 msgid "{requestedLabel} could not start. Using {effectiveLabel} instead."
 msgstr "{requestedLabel} se nije mogao pokrenuti. Umjesto toga koristi se {effectiveLabel}."
@@ -2463,6 +2686,24 @@ msgstr "{username} je promijenio/la naziv kanala u {newName}."
 msgid "{username} changed the channel name."
 msgstr "{username} je promijenio/la naziv kanala."
 
+#. Plain text of the system message posted when a stage topic changes. {topic} is the new topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} changed the stage topic to {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when someone ends a stage. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} ended the stage {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when a stage ends.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} ended the stage."
+msgstr ""
+
 #. Plain-text system message used in previews and screen readers when someone makes this channel follow an announcement channel. name is the follower webhook name, usually the source community and channel.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} followed {name} into this channel. Messages published there will appear here."
@@ -2472,6 +2713,12 @@ msgstr "{username} je počeo/la pratiti kanal {name} u ovom kanalu. Poruke objav
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} has left the group."
 msgstr "{username} je napustio/la grupu."
+
+#. Plain text of the system message posted when someone becomes a speaker in a stage.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} is now a speaker."
+msgstr ""
 
 #. Option under "Theme to edit" for the current account's own theme. {username} is the account's username and {instanceName} is the instance it is on, like fluxer.app.
 #: src/features/theme_settings/components/ThisAccountSection.tsx
@@ -2503,6 +2750,12 @@ msgstr "{username} je uklonio/la {userName} iz grupe."
 msgid "{username} removed someone from the group."
 msgstr "{username} je uklonio/la nekoga iz grupe."
 
+#. Plain text of the system message posted when someone first asks to speak in a stage.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} requested to speak."
+msgstr ""
+
 #. System message shown inline when a user starts a voice or video call in a DM or group DM.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} started a call."
@@ -2512,6 +2765,18 @@ msgstr "{username} je započeo/la poziv."
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 msgid "{username} started a thread: {threadName}"
 msgstr "{username} je započeo/la nit: {threadName}"
+
+#. Plain text of the system message posted when a stage starts. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage {topic}."
+msgstr ""
+
+#. Plain text of the system message posted when a stage starts without a topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage."
+msgstr ""
 
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -2834,6 +3099,11 @@ msgstr "3 člana (tipkaju)"
 msgid "3 months"
 msgstr "3 mjeseca"
 
+#. Option in the gift link expiry field. The link stops working after 30 days.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "30 days"
+msgstr ""
+
 #. Fixed duration label for a 30-minute interval. Used as a standalone label in duration text or option lists.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "30 minutes"
@@ -2877,7 +3147,9 @@ msgid "6 hours"
 msgstr "6 sati"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
+#. Gift purchase dialog option for a six-month gift.
 #: src/features/channel/components/channel_header_components/developer_tools/OptionPresets.ts
+#: src/features/premium/components/modals/GiftPlutoniumModal.tsx
 msgid "6 months"
 msgstr "6 mjeseci"
 
@@ -2990,6 +3262,11 @@ msgstr "Dostupna je niža cijena. Prebacivanje stupa na snagu <0>{listPriceEffec
 msgid "a minute"
 msgstr "minutu"
 
+#. Toast shown when a stage moderator moves you off the stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "A moderator moved you to the audience."
+msgstr ""
+
 #. Desktop updater modal body when the exact target version is unknown. productName is the app name.
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
@@ -3038,6 +3315,11 @@ msgstr "Odvojeni profil za svaku zajednicu"
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "A small mark next to your instance's name in the account switcher and the instance list. Use a square PNG or SVG with a transparent background that is still clear at 16 pixels, up to {size}."
 msgstr "Mala oznaka uz naziv vaše instance u izborniku računa i na popisu instanci. Upotrijebite kvadratni PNG ili SVG s prozirnom pozadinom koji je jasan i pri 16 piksela, veličine do {size}."
+
+#. Option in the send dialog. Only one chosen person can claim the gift.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "A specific person"
+msgstr ""
 
 #. Heading of a slide in the Operator Pass checkout dialog about the Operators' wall. The Operators' wall is a section on the website's homepage that shows Operators, the people who have an Operator Pass, with their avatars and names. Keep the word Operators in English. Never suggest the spot belongs to the buyer or is what the price pays for.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -3123,6 +3405,12 @@ msgstr "Prihvati"
 msgctxt "incoming-call-action"
 msgid "Accept"
 msgstr "Javi se"
+
+#. Button on the bar at the top of the app for a stage listener who was invited to speak by a moderator. Puts them on stage with their microphone still off. Next to it is a button that declines the invite.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-speaker-invite"
+msgid "Accept"
+msgstr ""
 
 #. Relationship action label for accepting an incoming friend request.
 #: src/features/relationship/utils/RelationshipMessageDescriptors.ts
@@ -3509,6 +3797,11 @@ msgstr "Dodaj oznaku"
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Add a tag and press Enter"
 msgstr "Dodajte oznaku i pritisnite Enter"
+
+#. Error under the stage topic field when the topic is empty or only spaces.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Add a topic for the stage."
+msgstr ""
 
 #. Placeholder inside the empty channel topic input in channel settings.
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/ChannelOverviewTopicEditor.tsx
@@ -4563,6 +4856,11 @@ msgstr "Dopusti pregled ove zajednice prije pridruživanja"
 msgid "Allow pressing Escape to exit keyboard navigation mode"
 msgstr "Dopusti izlazak iz načina navigacije tipkovnicom pritiskom na Escape"
 
+#. Switch at the top of the requests to speak panel for stage moderators. When on, everyone in the community can raise their hand in this stage. @everyone is the name of the role that every member has.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Allow requests from @everyone"
+msgstr ""
+
 #. Toggle label that allows role mentions in notifications.
 #: src/features/ui/action_menu/items/BulkSettingsMenuItems.tsx
 msgid "Allow role mentions"
@@ -5163,6 +5461,18 @@ msgstr "Svatko tko se ne može izravno povezati ne može sudjelovati dok netko n
 msgid "Anyone who finds you can send a request. Turn this off to pick groups below."
 msgstr "Svatko tko vas pronađe može poslati zahtjev. Isključite ovo da biste odabrali grupe ispod."
 
+#. One-line note in the gift send dialog when anyone with the link can claim the gift. A script is a program some people run to claim gifts automatically.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Anyone who sees the link can claim it, even with a script."
+msgstr ""
+
+#. Line in the gift list that says anyone who has the gift link can claim it.
+#. Option in the send dialog. Anyone who has the gift link can claim the gift.
+#: src/features/gift/components/GiftSendModal.tsx
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Anyone with the link"
+msgstr ""
+
 #. Warning under the recovery key in the recovery kit modal.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 msgid "Anyone with this key can reset your password. Never share it."
@@ -5517,6 +5827,16 @@ msgstr "Zatraži pristupni ključ nakon lozinke prilikom prijave"
 msgid "Ask for a second step after your password when you sign in."
 msgstr "Zatraži drugi korak nakon lozinke prilikom prijave."
 
+#. Permission description in the role/permission editor for the Request to Speak permission at community scope. Stage moderators are members who can manage the channel, mute members and move members.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker."
+msgstr ""
+
+#. Permission description in the channel-scoped permissions editor for the Request to Speak permission.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker."
+msgstr ""
+
 #. Detail next to an uploaded theme asset in the completion list of the quick CSS editor.
 #: src/features/theme_settings/editor/CssCompletions.ts
 msgid "Asset"
@@ -5547,11 +5867,6 @@ msgstr "Priložite sliku ili videozapis za objavu u medijskom kanalu."
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Attach files"
 msgstr "Priloži datoteke"
-
-#. Screen-reader fragment listing one attachment on a message. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "attachment"
-msgstr "privitak"
 
 #. Accessible label for a thumbnail in the media viewer. index1 is the 1-based attachment index.
 #. Accessible label for the active attachment in the media viewer. index1 is the 1-based index.
@@ -5631,6 +5946,11 @@ msgstr "Privitci"
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "Attachments stay until someone deletes them."
 msgstr "Privitci ostaju dok ih netko ne izbriše."
+
+#. Heading above the list of people listening in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Audience"
+msgstr ""
 
 #. Generic tab / section / category label for audio content or settings.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -7042,10 +7362,20 @@ msgstr "Gumbi s ikonama"
 msgid "Buy a {premiumProductName} gift from the {premiumProductName} tab to share with friends."
 msgstr "Kupite poklon {premiumProductName} na kartici {premiumProductName} i podijelite ga s prijateljima."
 
+#. Button in the gift send dialog when there are no gifts ready to send. Opens the gift purchase dialog.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Buy a gift"
+msgstr ""
+
 #. Checkout button for buying a gift subscription.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Buy gift"
 msgstr "Kupi poklon"
+
+#. Button in the gift send dialog that opens the gift purchase dialog with the gift length and count of the last purchase already chosen.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Buy more"
+msgstr ""
 
 #: src/features/guild/components/modals/add_guild_modal/GuildCreateShared.tsx
 msgid "By creating a community, you agree to follow and uphold the <0>{PRODUCT_NAME} community guidelines</0>."
@@ -7282,6 +7612,11 @@ msgstr "Mogu li dvije osobe imati isto korisničko ime?"
 msgid "Can your instance send email?"
 msgstr "Može li vaša instanca slati e-poštu?"
 
+#. Line on a sent gift when the only person who can claim it deleted their account.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Can't be claimed right now. Edit it to choose someone else."
+msgstr ""
+
 #. Title of the native dialog shown when the desktop app has repeatedly failed to load because it cannot reach the servers.
 #: src/features/app/components/BootstrapErrorScreen.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -7388,6 +7723,11 @@ msgstr "Odustanite ako želite odabrati drugo korisničko ime."
 msgid "Cancel import"
 msgstr "Odustani od uvoza"
 
+#. Action for stage moderators that takes back an open invite to speak, so the member stays in the audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Cancel invite"
+msgstr ""
+
 #. Billing button that cancels a scheduled move to a lower subscription price.
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionActions.tsx
 msgid "Cancel price change"
@@ -7399,7 +7739,9 @@ msgid "Cancel reply"
 msgstr "Poništi odgovor"
 
 #. Button or menu action label in the channel and chat mobile friend request item. Keep it concise.
+#. Tooltip of the hand button for a stage listener whose hand is raised. Takes back their request to speak.
 #: src/features/channel/components/friends/MobileFriendRequestItem.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Cancel request"
 msgstr "Poništi zahtjev"
 
@@ -8002,6 +8344,11 @@ msgstr "Promijenjen je sistemski kanal iz {oldChannel} u {newChannel}"
 msgid "Changed the topic from {oldText} to {newText}"
 msgstr "Promijenjena je tema iz {oldText} u {newText}"
 
+#. Activity log detail row under an updated stage whose topic changed. Past tense record, never an instruction. {oldTopic} and {newTopic} are shown as quoted text by the app.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "Changed the topic from {oldTopic} to {newTopic}"
+msgstr ""
+
 #. Activity log detail row under an updated voice channel whose maximum number of people who can join at once changed. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. {oldCount} is the maximum before the change and {newCount} the maximum after, both plain numbers.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogChannelMessages.ts
 msgid "Changed the user limit from {oldCount} to {newCount}"
@@ -8265,10 +8612,12 @@ msgstr "Prekoračeno ograničenje broja znakova za {remaining}"
 msgid "Characters in a single message"
 msgstr "Znakova u jednoj poruci"
 
+#. Button in the stage header that shows or hides the text chat of the stage channel.
 #. Short heading in the keyboard shortcuts cheatsheet.
 #. User settings tab for chat message, media, and input behavior.
 #: src/features/input/components/modals/KeyboardShortcutsCheatsheetModal.tsx
 #: src/features/user/utils/UserMessageDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Chat"
 msgstr "Razgovor"
 
@@ -8464,7 +8813,9 @@ msgid "Choose"
 msgstr "Odaberi"
 
 #. Form field label or placeholder for choosing a community.
+#. Placeholder of the community picker in the gift send dialog.
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 msgid "Choose a community"
 msgstr "Odaberite zajednicu"
 
@@ -8504,6 +8855,11 @@ msgstr "Odaberite novu lozinku."
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 msgid "Choose a new password. You get a new recovery kit and this one stops working."
 msgstr "Odaberite novu lozinku. Dobit ćete novi komplet za oporavak, a ovaj će prestati raditi."
+
+#. Placeholder of the person picker in the gift send dialog.
+#: src/features/gift/components/GiftRecipientField.tsx
+msgid "Choose a person"
+msgstr ""
 
 #. Description text in the accessibility tab.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
@@ -8833,6 +9189,28 @@ msgstr "Preuzmite svoj račun za kupnju ili iskorištavanje proizvoda {premiumPr
 #: src/features/expressions/components/modals/GiftAcceptModal.tsx
 msgid "Claim your gift to activate your {premiumProductName} subscription!"
 msgstr "Preuzmite svoj poklon i aktivirajte pretplatu na {premiumProductName}!"
+
+#. Heading of the gift inventory section with gifts claimed in the last 7 days.
+#. Status of a gift in the downloaded spreadsheet of gift links. Someone claimed the gift.
+#: src/features/gift/utils/GiftLinkExport.ts
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Claimed"
+msgstr ""
+
+#. Line on a claimed gift in the gift inventory. userTag is the display name of the person who claimed it.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Claimed by {userTag} on {date}"
+msgstr ""
+
+#. Settings section label for gifts claimed in the last 7 days.
+#: src/features/user/components/settings_utils/section_registry/GeneralSettingsSections.ts
+msgid "Claimed gifts"
+msgstr ""
+
+#. Line on a claimed gift in the gift inventory when the person who claimed it is not known.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Claimed on {date}"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -9301,6 +9679,11 @@ msgstr "Sažmi"
 msgid "Collapse {folderName}"
 msgstr "Sažmi {folderName}"
 
+#. Accessible label of the stage section heading button while the section is open. The placeholder is the section name, Speakers or Audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Collapse {section}"
+msgstr ""
+
 #. Action label that collapses every channel category.
 #: src/features/ui/action_menu/items/CategoryMenuData.tsx
 msgid "Collapse all categories"
@@ -9476,6 +9859,11 @@ msgstr "Zajednice navedene u odjeljku „Istraži” moraju provjeravati slike i
 msgid "Communities listed in Explore need at least email verification. You can't pick \"None\" while your community is listed in Explore."
 msgstr "Zajednice navedene u odjeljku „Istraži” trebaju barem potvrđenu e-poštu. Ne možete odabrati „Ništa” dok je vaša zajednica navedena u odjeljku „Istraži”."
 
+#. Screen reader label for the vertical list of communities and direct messages on the left edge of the app.
+#: src/features/app/components/layout/GuildsLayout.tsx
+msgid "Communities sidebar"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/DefaultNotificationsSection.tsx
 msgid "Communities with over 250 people are forced onto the \"mentions only\" setting. Your original setting is preserved and will be restored if the community drops below 250 members."
 msgstr "Zajednice s više od 250 ljudi automatski se prebacuju na postavku „Samo spominjanja”. Vaša izvorna postavka ostaje sačuvana i bit će vraćena ako zajednica padne ispod 250 članova."
@@ -9500,12 +9888,14 @@ msgstr "Zajednice kojima se pridružite od sada će koristiti ovo."
 msgid "Communities you join from now on will use this. Your current communities keep their settings."
 msgstr "Zajednice kojima se pridružite od sada koristit će ovo. Vaše postojeće zajednice zadržavaju svoje postavke."
 
+#. Accessible label of the field in the send dialog that picks the community whose members can claim the gift.
 #. Community settings sidebar category grouping Explore and the vanity URL.
 #. Field label in the follow announcement channel dialog. The user picks the community that receives updates.
 #. Generic label for a community. Used as a field label, filter label, or fallback community name.
 #. Tag shown next to messages copied from a followed announcement channel. Keep it one short word.
 #: src/features/channel/components/ChannelUserTag.tsx
 #: src/features/channel/components/modals/ChannelFollowModal.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/settings_utils/GuildSettingsConstants.ts
 msgid "Community"
@@ -10449,6 +10839,11 @@ msgstr "Nastavi sa SSO-om"
 msgid "Continue without email"
 msgstr "Nastavi bez e-pošte"
 
+#. Secondary button for stage moderators on a stage that has not started. Joins the stage without making it live, for example for a sound check.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Continue without starting"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Contrast"
@@ -10570,8 +10965,8 @@ msgid "Copied URL to clipboard"
 msgstr "URL kopiran u međuspremnik"
 
 #. Action label that copies the selected content to the clipboard.
+#. Button next to a gift link that copies it.
 #. Button on the setup token screen that copies the terminal command.
-#. Button or menu action label in the gift inventory tab. Keep it concise.
 #. Button that copies account backup codes to the clipboard.
 #. Button that copies the account recovery key to the clipboard.
 #. Menu item on a CSS variable in the "Reference" tab of the quick CSS editor. Copies its name.
@@ -10583,12 +10978,12 @@ msgstr "URL kopiran u međuspremnik"
 #: src/features/auth/components/modals/BackupCodesModal.tsx
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/channel/components/textarea/TextareaContextMenu.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 #: src/features/theme_settings/components/QuickCssReference.tsx
 #: src/features/ui/action_menu/MessageContextMenu.tsx
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/OAuthBuilderSection.tsx
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -10780,10 +11175,12 @@ msgstr "Kopiraj retke za hyprland.conf"
 msgid "Copy lines for hyprland.lua"
 msgstr "Kopiraj retke za hyprland.lua"
 
+#. Button on a sent gift in the gift inventory. Copies the gift link.
 #. Generic action label that copies a URL to the clipboard.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Copy link"
 msgstr "Kopiraj poveznicu"
 
@@ -10796,6 +11193,13 @@ msgstr "Kopiraj poveznicu na stranicu"
 #: src/features/app/components/dialogs/shared/SettingsHeadingLinkButton.tsx
 msgid "Copy link to section"
 msgstr "Kopiraj poveznicu na odjeljak"
+
+#. Button in the heading of the sent gifts section. Copies the links of all sent gifts, one link per line.
+#. Button that copies several gift links at once, one link per line.
+#: src/features/gift/components/GiftSendModal.tsx
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Copy links"
+msgstr ""
 
 #. Generic media context menu action label when the specific type is unknown.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
@@ -11369,6 +11773,11 @@ msgstr "Nije moguće otvoriti rezultat pretraživanja"
 msgid "Couldn't open the billing portal"
 msgstr "Nije moguće otvoriti portal za naplatu"
 
+#. Title of the error shown when posting a gift link in a channel fails. The gift link still works.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Couldn't post the gift"
+msgstr ""
+
 #. Title of the error modal shown when a cropped group icon cannot be processed.
 #: src/features/channel/components/modals/EditGroupModal.tsx
 msgid "Couldn't process image"
@@ -11622,6 +12031,11 @@ msgstr "Nije moguće ažurirati dopuštenje za izravne poruke"
 #: src/features/guild/components/alerts/CloneSettingUpdateFailedModal.tsx
 msgid "Couldn't update emoji cloning"
 msgstr "Nije moguće ažurirati kloniranje emojija"
+
+#. Title of the error shown when changing a gift link or who can claim a gift fails.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Couldn't update gift"
+msgstr ""
 
 #. Title of the error modal shown when toggling mention suppression bypass fails.
 #: src/features/ui/action_menu/items/StaffUserControlsMenuItems.tsx
@@ -12591,7 +13005,6 @@ msgstr "Odabir formata datuma"
 
 #. Short label in the authentication auth minimal register form core. Keep the tone plain and specific.
 #. Short label in the authentication auth register form core. Keep the tone plain and specific.
-#. Short label in the authentication date of birth field. Keep the tone plain and specific.
 #: src/features/auth/flow/AuthRegisterFormCore.tsx
 #: src/features/auth/flow/DateOfBirthField.tsx
 msgid "Date of birth"
@@ -12745,8 +13158,10 @@ msgstr "Odredite hoće li vas odgovori zadano spominjati s @"
 msgid "Decision ID: {decisionId}"
 msgstr "ID odluke: {decisionId}"
 
+#. Button for a stage listener who was invited to speak. Keeps them in the audience.
 #. Button that declines an incoming Operator Pass offer.
 #: src/features/premium/components/operator_pass/OperatorPassOfferModal.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Decline"
 msgstr "Odbij"
 
@@ -13648,6 +14063,11 @@ msgstr "Izravan unos"
 msgid "Direct message"
 msgstr "Izravna poruka"
 
+#. Screen reader announcement when a direct message arrives in a conversation the reader is not looking at. authorName is who sent it, messageText is a short preview of the message.
+#: src/features/ui/state/Notification.ts
+msgid "Direct message from {authorName}: {messageText}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Direct message inbox preview"
@@ -13935,6 +14355,11 @@ msgstr "Prekinuti vezu s {providerName}?"
 msgid "Disconnect all devices"
 msgstr "Prekini vezu sa svim uređajima"
 
+#. Button in the dialog when the last stage moderator disconnects. Disconnects and ends the stage for everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Disconnect and end"
+msgstr ""
+
 #. Voice menu action that disconnects one active device or session from voice chat.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Disconnect device"
@@ -13977,8 +14402,10 @@ msgstr "Prekinuta veza"
 msgid "Discriminator"
 msgstr "Oznaka"
 
+#. Button in the requests to speak panel for stage moderators that turns down a request to speak.
 #. Generic button label that dismisses a banner, modal, sheet, or prompt without taking the primary action.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Dismiss"
 msgstr "Odbaci"
 
@@ -13997,6 +14424,11 @@ msgstr "Odbaci svejedno"
 #: src/features/messaging/components/pages/RecentMentionsPage.tsx
 msgid "Dismiss mention"
 msgstr "Odbaci spominjanje"
+
+#. Button that hides the "requested to speak" message in the stage chat for a stage moderator.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Dismiss message"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
@@ -14166,6 +14598,11 @@ msgstr "Želite li blokirati i izravne poruke botova u svojim postojećim zajedn
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ConnectionsTab.tsx
 msgid "Do you also want to block direct messages from members of your existing communities?"
 msgstr "Želite li blokirati i izravne poruke od članova postojećih zajednica?"
+
+#. Title of the dialog when the last stage moderator on stage disconnects from a live stage. The moderator can leave and keep the stage live, or leave and end it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Do you want to also end the stage?"
+msgstr ""
 
 #. Body of the confirmation shown before joining a community listed in Explore from an expression info card. {communityName} is the community name.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
@@ -14394,6 +14831,11 @@ msgstr "Preuzmi sliku"
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "Download installer"
 msgstr "Preuzmi instalacijski program"
+
+#. Accessible label of the button in the heading of the sent gifts section that downloads all sent gift links as a spreadsheet file.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Download links"
+msgstr ""
 
 #. Button or menu action label in the channel and chat media container. Keep it concise.
 #. Generic media context menu download action when the specific type is unknown.
@@ -14689,11 +15131,13 @@ msgstr "Poništavanje jeke"
 
 #. Action label for opening the edit flow for the selected item.
 #. Button or menu action label in the linked accounts tab. Keep it concise.
+#. Menu action on a sent gift in the gift inventory. Opens the dialog to change who can claim it.
 #. Tooltip of the toggle that returns from the preview to editing a new forum post.
 #. Top-level native menu bar title (Edit menu, holds cut/copy/paste).
 #: src/features/emoji/components/stickers/StickerGridItem.tsx
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 #: src/features/platform/utils/DesktopLocaleBridge.ts
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Edit"
 msgstr "Uredi"
@@ -14791,6 +15235,11 @@ msgstr "Uredi CSS"
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Edit details"
 msgstr "Uredi detalje"
+
+#. Title of the dialog that changes who can claim a gift that was already sent.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Edit gift"
+msgstr ""
 
 #. Permission description in the role/permission editor for the Manage Community permission. Refers to top-level community settings, not per-channel.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -14926,6 +15375,11 @@ msgstr "Uredi boju na pokazivaču"
 msgid "Edit thread"
 msgstr "Uredi nit"
 
+#. Button for stage moderators that changes the topic of the live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Edit topic"
+msgstr ""
+
 #. Button or menu action label in the add custom search engine modal. Keep it concise.
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
 msgid "Edit translation provider"
@@ -14968,6 +15422,11 @@ msgstr "Tekst za uređivanje"
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
 msgid "Editable text:"
 msgstr "Tekst za uređivanje:"
+
+#. Screen reader fragment for a message that has been edited. Lowercase because it appears inside a longer sentence.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "edited"
+msgstr ""
 
 #. Activity log detail row under a forum channel whose post tag was renamed or changed. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. {name} is the new tag name in bold.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogForumPresentation.ts
@@ -15088,11 +15547,6 @@ msgstr "E-poruke na vašu adresu ne mogu se isporučiti. Promijenite e-adresu pr
 #: src/features/user/components/modals/BouncedEmailChangeModal.tsx
 msgid "Emails to your current address are not being delivered. Enter a new email and we'll send a code there."
 msgstr "E-poruke na vašu trenutnu adresu ne dostavljaju se. Unesite novu e-adresu i tamo ćemo poslati kod."
-
-#. Screen-reader fragment listing one embed on a message. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "embed"
-msgstr "ugrađeni sadržaj"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/EmbedDebuggerIndex.ts
@@ -15554,6 +16008,21 @@ msgstr "Završiti poček sada?"
 msgid "End screen share"
 msgstr "Zaustavi dijeljenje zaslona"
 
+#. Button for stage moderators that ends the live stage for everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End stage"
+msgstr ""
+
+#. Menu item on the disconnect button for stage moderators. Ends the live stage for everyone in it.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End stage for everyone"
+msgstr ""
+
+#. Title of the confirmation dialog before a moderator ends a live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "End the stage?"
+msgstr ""
+
 #. Pre-join indicator shown beneath the Join button on a DM or group DM call where at least one connected participant (typically an outdated bot) does not support E2EE.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "End-to-end encryption is unavailable because an unsupported participant is in this call."
@@ -15606,11 +16075,6 @@ msgstr "Unesite kod u formatu ABCD-1234."
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Enter a community name between 1 and 100 characters."
 msgstr "Unesite naziv zajednice između 1 i 100 znakova."
-
-#. Gift redemption form description.
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Enter a gift code to redeem {premiumProductName} for your account."
-msgstr "Unesite kod poklona da biste iskoristili {premiumProductName} za svoj račun."
 
 #. Placeholder of the message composer in the new forum post composer.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -15871,7 +16335,7 @@ msgstr "Unesite svoju lozinku"
 msgid "Enter your password."
 msgstr "Unesite svoju lozinku."
 
-#. Calm error under the date of birth field when the date is today, in the future, impossible, or more than 120 years ago.
+#. Calm error under the date of birth field when the date does not exist or is more than 120 years ago.
 #: src/features/auth/flow/DateOfBirthField.tsx
 msgid "Enter your real date of birth."
 msgstr "Unesite svoj stvarni datum rođenja."
@@ -16055,6 +16519,11 @@ msgstr "Svi"
 msgid "Everyone in the call gets Plutonium stream quality for free, with up to 4K source resolution and 60 fps."
 msgstr "Svi u pozivu besplatno dobivaju kvalitetu prijenosa Plutonium, do 4K izvorne rezolucije i 60 fps."
 
+#. Body of the confirmation dialog before a moderator ends a live stage, when ending it disconnects everyone.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Everyone in the stage is disconnected."
+msgstr ""
+
 #. Description of the single community option in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Everyone who signs up joins one community that you own, and nobody can create others. This suits a club, a team or a company."
@@ -16112,6 +16581,11 @@ msgstr "izuzmi dio naziva datoteke privitka"
 msgid "Exit"
 msgstr "Izlaz"
 
+#. Button next to the stage controls that leaves full screen.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Exit full screen"
+msgstr ""
+
 #. Tooltip / aria label on the fullscreen toggle in the compact voice call tile (currently in fullscreen).
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Exit fullscreen"
@@ -16135,6 +16609,11 @@ msgstr "Izađi iz pretpregleda"
 #: src/features/app/components/floating/UnreadChannelsContent.tsx
 msgid "Expand"
 msgstr "Proširi"
+
+#. Accessible label of the stage section heading button while the section is collapsed. The placeholder is the section name, Speakers or Audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Expand {section}"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -17401,9 +17880,24 @@ msgstr "Na {threeHours} sata"
 msgid "For {twentyFourHours} hours"
 msgstr "Na {twentyFourHours} sati"
 
+#. Line on a gift that says which one person can claim it. userTag is the display name of that person.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "For {userTag}"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
 msgid "For British eyes only..."
 msgstr "Samo za britanske oči…"
+
+#. Line on a gift that says only members of one community can claim it. communityName is the community name.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "For members of {communityName}"
+msgstr ""
+
+#. Line under the Join without starting option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "For mic checks. Start when you're ready."
+msgstr ""
 
 #. Warning on GNOME when the push-to-mute shortcut uses a key combination. Letting go of a modifier key such as Ctrl before the main key can leave the microphone muted.
 #: src/features/user/components/modals/tabs/components/SystemShortcutsSection.tsx
@@ -17883,6 +18377,11 @@ msgstr "Ime i prezime"
 msgid "Full refund"
 msgstr "Puni povrat novca"
 
+#. Button next to the stage controls, or stage menu item at narrow widths, that shows the stage in full screen.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Full screen"
+msgstr ""
+
 #. Screen-reader-only identity detail appended to a user mention in the message composer. Preserve {tag}; it contains the full user tag.
 #: src/features/lexical/composer/nodes/ComposerMentionPill.tsx
 msgid "Full user tag: {tag}"
@@ -18185,8 +18684,10 @@ msgstr "GIF-ovi"
 msgid "GIFs could not load"
 msgstr "GIF-ovi se nisu mogli učitati"
 
+#. Accessible label of the field in the send dialog that picks which gift length to send.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/expressions/components/modals/GiftAcceptModal.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
 msgid "Gift"
 msgstr "Poklon"
@@ -18252,17 +18753,34 @@ msgstr "Tijek inventara poklona"
 msgid "Gift inventory nagbar"
 msgstr "Traka s obavijestima o inventaru poklona"
 
-#. Accessible label of the gift length options in the gift purchase dialog.
+#. Accessible label of the gift length select in the gift purchase dialog.
 #: src/features/premium/components/modals/GiftPlutoniumModal.tsx
 msgid "Gift length"
 msgstr "Trajanje poklona"
 
+#. Accessible label of the field that shows a gift link.
 #. Form field label for a gift redemption URL.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/expressions/components/modals/GiftSendToFriendModal.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 #: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
 msgid "Gift link"
 msgstr "Poveznica za poklon"
+
+#. Title of the gift send dialog after the gift link was copied. The gift link is shown under it.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Gift link copied"
+msgstr ""
+
+#. Title of the gift send dialog when the gift link was made but posting or copying it failed.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Gift link ready"
+msgstr ""
+
+#. Accessible label of the field that lists several gift links, one per line.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Gift links"
+msgstr ""
 
 #. Title for gift claim or redemption errors when the gift code does not exist or cannot be found.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
@@ -18284,16 +18802,22 @@ msgstr "Poklon je uspješno iskorišten. Uživajte u usluzi {premiumProductName}
 msgid "Gift redeemed!"
 msgstr "Poklon iskorišten!"
 
+#. Title of the gift send dialog after the gift was posted in a channel or direct message. The gift link is shown under it.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Gift sent"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
 msgid "Gift subscription"
 msgstr "Poklon-pretplata"
 
-#. Short label in the gift inventory tab. Keep it concise.
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Gift URL"
-msgstr "URL poklona"
+#. Toast after saving changes to who can claim a gift.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Gift updated"
+msgstr ""
 
+#. Toast after copying a gift link in the gift inventory.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Gift URL copied to clipboard!"
 msgstr "URL poklona kopiran u međuspremnik!"
@@ -18341,6 +18865,16 @@ msgstr "Pokloni trenutačno nisu dostupni za vaš račun."
 #: src/features/premium/components/modals/GiftPlutoniumModal.tsx
 msgid "Gifts aren't available right now."
 msgstr "Pokloni trenutačno nisu dostupni."
+
+#. Description of the gift inventory section with recently claimed gifts.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Gifts claimed in the last 7 days."
+msgstr ""
+
+#. Settings section label for bought gifts that have not been sent yet.
+#: src/features/user/components/settings_utils/section_registry/GeneralSettingsSections.ts
+msgid "Gifts ready to send"
+msgstr ""
 
 #. Error shown when the user sends a new forum post without a title.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -18721,6 +19255,11 @@ msgstr "Grupiranje"
 msgid "H.265 (requires opt-in)"
 msgstr "H.265 (zahtijeva uključivanje)"
 
+#. Status in the voice panel while you are asking to speak in a stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hand raised"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the connection add connection modal.
 #: src/features/connection/components/modals/AddConnectionModal.tsx
@@ -19095,10 +19634,20 @@ msgstr "Sakrij lozinku"
 msgid "Hide preview thumbnail"
 msgstr "Sakrij sličicu pretpregleda"
 
+#. Tooltip of the stage header button that closes the requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hide requests"
+msgstr ""
+
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hide the window when minimized and reopen from the tray"
 msgstr "Sakrij prozor kad je minimiziran i ponovno ga otvori iz palete sustava"
+
+#. Accessible label for the X button on the live stage card above the channel list. The card comes back for the next stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Hide this stage"
+msgstr ""
 
 #. Short label in the messages tab. Keep it concise.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
@@ -19220,6 +19769,11 @@ msgstr "Početni zaslon"
 msgid "Host"
 msgstr "Host"
 
+#. One-line description of the stage channel type in the create channel modal.
+#: src/features/channel/utils/ChannelCreateModalUtils.ts
+msgid "Host talks and events for a large audience"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
 msgid "Hotkey"
@@ -19261,6 +19815,13 @@ msgstr "Koliko dugo traje zabrana."
 #: src/features/moderation/components/modals/TimeoutMemberModal.tsx
 msgid "How long they stay timed out."
 msgstr "Koliko dugo traje vremensko ograničenje."
+
+#. Accessible label of the control that sets how many gifts of the chosen length to buy or send at once.
+#. Label of the field in the gift send dialog that sets how many gifts of one length to send at once.
+#: src/features/gift/components/GiftQuantityStepper.tsx
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "How many"
+msgstr ""
 
 #. Description for the /ban delete_messages option.
 #: src/features/devtools/hooks/useCommands.ts
@@ -19870,6 +20431,10 @@ msgstr "U pregledniku „Pritisni za govor” radi samo dok je kartica {PRODUCT_
 msgid "In a call"
 msgstr "U pozivu"
 
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "In a stage"
+msgstr ""
+
 #. Status label in the mobile direct-call lobby bottom sheet when the user is connected.
 #. Status text in the DM channel header pill while the user is actively in the call on this device.
 #: src/features/channel/components/channel_view/dm_channel_view/shared.ts
@@ -20395,6 +20960,12 @@ msgctxt "invite-noun"
 msgid "Invite"
 msgstr "Pozivnica"
 
+#. Button in the bottom left corner of a stage. Opens the invite modal for this stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgctxt "stage-prejoin-invite"
+msgid "Invite"
+msgstr ""
+
 #. Join source label on the community members page. Shows the invite code the member joined through, in parentheses.
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invite ({sourceInviteCode})"
@@ -20519,6 +21090,11 @@ msgstr "Pozovi ljude"
 msgid "Invite revoked"
 msgstr "Pozivnica opozvana"
 
+#. Disabled button in the requests to speak panel after a moderator invited someone to speak, until that person accepts or declines.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invite sent"
+msgstr ""
+
 #. Toast confirming a community invite was sent to a DM recipient. guildName is the community name.
 #: src/features/ui/action_menu/items/dm_menu_data/shared.ts
 msgid "Invite sent for {guildName}"
@@ -20534,6 +21110,11 @@ msgstr "Pregled pozadinske slike pozivnice"
 msgid "Invite to community"
 msgstr "Pozovi u zajednicu"
 
+#. Action for stage moderators that invites an audience member to become a speaker. The member has to accept before they are on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invite to speak"
+msgstr ""
+
 #. Title shown on an invite embed when the invite cannot be resolved due to a non-permanent failure.
 #: src/features/channel/components/InviteEmbed.tsx
 msgid "Invite unavailable"
@@ -20548,6 +21129,11 @@ msgstr "Zajednica samo uz pozivnicu"
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
 msgid "Invited by {inviterDisplay}"
 msgstr "Pozivatelj: {inviterDisplay}"
+
+#. Status in the voice panel and on the stage controls for someone who was invited to speak and has not responded yet.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Invited to speak"
+msgstr ""
 
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Inviter"
@@ -20664,6 +21250,11 @@ msgstr "Je li ova instanca za jednu zajednicu ili za više njih?"
 #: src/features/user/components/settings_utils/search_index/LanguageIndex.ts
 msgid "ISO 8601"
 msgstr "ISO 8601"
+
+#. Body of the confirmation before the buyer redeems one of their own gifts. duration is the gift length such as "1 month of Plutonium".
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "It adds {duration} to your account, and you can't send it to anyone afterwards."
+msgstr ""
 
 #. Line in the dialog for an Operator Pass someone passed on to you. It is the pass.
 #: src/features/premium/components/operator_pass/OperatorPassOfferModal.tsx
@@ -20813,10 +21404,20 @@ msgstr "Pridruži se na ovom uređaju"
 msgid "Join P2P calls without asking"
 msgstr "Pridruži se P2P pozivima bez pitanja"
 
+#. Button that joins a stage channel as a listener.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Join stage"
+msgstr ""
+
 #. Call-to-action button label on an in-progress call system message.
 #: src/features/channel/components/CallMessage.tsx
 msgid "Join the call"
 msgstr "Pridruži se pozivu"
+
+#. Confirm dialog body shown before joining a stage channel from a context where confirmation is required.
+#: src/features/voice/hooks/usePendingVoiceConnection.tsx
+msgid "Join this stage as a listener?"
+msgstr ""
 
 #. Notice above the composer when the user is not a member of the thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -21031,6 +21632,11 @@ msgstr "Zadrži privitke"
 msgid "Keep attachments when clearing an edit"
 msgstr "Zadrži privitke pri brisanju izmjene"
 
+#. Option in the gift link expiry field when editing a gift. Keeps the link and its current expiry.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Keep current"
+msgstr ""
+
 #. Review value when attachments are kept.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Keep everything"
@@ -21073,6 +21679,11 @@ msgstr "Zadrži pretplatu"
 #: src/features/premium/components/operator_pass/OperatorPassWallQuoteField.tsx
 msgid "Keep the quote on one line."
 msgstr "Napišite citat u jednom retku."
+
+#. Error under the stage topic field when the topic is too long. {max} is the largest number of characters allowed.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Keep the topic to {max} characters or fewer."
+msgstr ""
 
 #. Description text in the secrets section.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/SecretsSection.tsx
@@ -21401,6 +22012,11 @@ msgstr "Napusti privatnu nit"
 msgid "Leave silently"
 msgstr "Napusti tiho"
 
+#. Button for a stage speaker that moves them back to the audience and turns off their camera and screen share. They stay connected and keep listening.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Leave the stage"
+msgstr ""
+
 #. Note under the SMTP username and password fields in the setup wizard. SMTP relays on a private network often need no sign-in.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Leave the username and password empty if your mail server accepts mail from this server without signing in."
@@ -21469,6 +22085,11 @@ msgstr "Lijevi opis alata"
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionDescription.tsx
 msgid "Legacy rate"
 msgstr "Stara cijena"
+
+#. Column heading in the downloaded spreadsheet of gift links. The gift length, such as "1 month".
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Length"
+msgstr ""
 
 #. Description text in the text to speech.
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
@@ -21660,9 +22281,11 @@ msgstr "poveznica"
 
 #. Channel type chip label for a linked external channel.
 #. Channel type option in the create channel modal.
+#. Column heading in the downloaded spreadsheet of gift links. The gift link.
 #. Label for the has:link option in the mobile content-type filter sheet.
 #: src/features/channel/utils/ChannelCreateModalUtils.ts
 #: src/features/channel/utils/ChannelUtils.tsx
+#: src/features/gift/utils/GiftLinkExport.ts
 #: src/features/search/components/search/HasFilterSheet.tsx
 msgid "Link"
 msgstr "Poveznica"
@@ -21691,6 +22314,11 @@ msgstr "Poveznica kopirana u međuspremnik"
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Link copied."
 msgstr "Poveznica kopirana."
+
+#. Line in the gift list when the gift link has stopped working. The gift itself can still be sent again.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Link expired"
+msgstr ""
 
 #: src/features/auth/components/pages/VerifyEmailPage.tsx
 msgid "Link expired. Your email was likely already verified."
@@ -21738,10 +22366,32 @@ msgstr "pregled poveznice ili ugrađeni sadržaj"
 msgid "Link preview or embed"
 msgstr "Pregled poveznice ili ugrađeni sadržaj"
 
+#. Screen reader fragment for a link preview (embed) on a message. title is the title of the linked page or post.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "link preview: {title}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Link previews"
 msgstr "Pregledi poveznica"
+
+#. Toast after stopping a gift link.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Link stopped. The gift is ready to send again."
+msgstr ""
+
+#. Column heading in the downloaded spreadsheet of gift links. The date and time the link stops working, or "Never".
+#. Label of the field in the gift send dialog that picks when the gift link stops working. The gift itself never expires.
+#: src/features/gift/components/GiftSendModal.tsx
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Link stops working"
+msgstr ""
+
+#. Line in the gift list saying when a gift link stops working. relativeTime is a localised relative time such as "in 3 days" or "in 2 hours".
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Link stops working {relativeTime}"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
@@ -21838,6 +22488,16 @@ msgstr "Uvrstite svoju zajednicu u odjeljak „Istraži” kako bi je drugi mogl
 msgid "Listed in Explore"
 msgstr "Navedena u odjeljku „Istraži”"
 
+#. Button on the live stage card above the channel list. Joins the stage as a listener.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Listen in"
+msgstr ""
+
+#. Status in the voice panel while you are in the audience of a stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Listening"
+msgstr ""
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Lists"
@@ -21858,6 +22518,11 @@ msgstr "Litva"
 msgid "Lithuanian"
 msgstr "Litavski"
 
+#. Lowercase state label used inside channel-list accessible text for a stage channel with a stage running.
+#: src/features/app/components/layout/ChannelItem.tsx
+msgid "live"
+msgstr ""
+
 #. Badge label shown on a live or actively-streaming surface.
 #: src/features/ui/components/LiveBadge.tsx
 msgid "Live"
@@ -21868,6 +22533,11 @@ msgstr "Uživo"
 msgctxt "operators-wall-status"
 msgid "Live"
 msgstr "Objavljeno"
+
+#. Label with a green dot at the top of the card that appears above the channel list while a stage in this community is live.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Live now"
+msgstr ""
 
 #. Setting in "Editor settings" of the quick CSS editor. When on, the app changes as you type.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
@@ -22237,6 +22907,11 @@ msgstr "Upravljaj uređajima"
 msgid "Manage emoji & stickers"
 msgstr "Upravljanje emojijima i naljepnicama"
 
+#. Button on a gift the viewer sent. Opens the gift list in settings at that gift.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Manage gift"
+msgstr ""
+
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 msgid "Manage incoming webhooks that can post messages into this channel."
 msgstr "Upravljajte dolaznim webhookovima koji mogu objavljivati poruke u ovom kanalu."
@@ -22270,11 +22945,6 @@ msgstr "Upravljanje dopuštenjima"
 msgid "Manage posts"
 msgstr "Upravljanje objavama"
 
-#. Settings search entry description. One-line summary of what the settings search entry controls.
-#: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
-msgid "Manage purchased gift codes and gift URLs"
-msgstr "Upravljanje kupljenim kodovima i URL-ovima poklona"
-
 #. Permission name: allows role management and permission overwrite editing.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Manage roles"
@@ -22294,10 +22964,6 @@ msgstr "Upravljanje nitima"
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Manage webhooks"
 msgstr "Upravljanje webhookovima"
-
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Manage your purchased {PREMIUM_PRODUCT_NAME} gift codes. Share the gift URL with someone special or redeem it for yourself!"
-msgstr "Upravljajte kupljenim kodovima poklona za {PREMIUM_PRODUCT_NAME}. Podijelite URL poklona s nekim posebnim ili ga iskoristite za sebe!"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/SubscriptionsIndex.ts
@@ -22848,6 +23514,11 @@ msgstr "Članovi se uklanjaju kada su izvan mreže, osim ako im nije dodijeljena
 msgid "Members are visible after you join."
 msgstr "Članovi su vidljivi nakon što se pridružite."
 
+#. Option in the send dialog. Only members of one chosen community can claim the gift.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Members of a community"
+msgstr ""
+
 #. Help text of the moderated switch in the forum tag editor.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Members who can manage posts can add or remove it."
@@ -22946,6 +23617,11 @@ msgstr "Spominjanja"
 msgid "Mentions and timestamps"
 msgstr "Spominjanja i vremenske oznake"
 
+#. Helper text under the Notify everyone switch in the start stage dialog.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mentions everyone in this community."
+msgstr ""
+
 #. Description text in the recent mentions page. Preserve {recentMentionsRetentionDays}; it is inserted by code.
 #: src/features/messaging/components/pages/RecentMentionsPage.tsx
 msgid "Mentions of you show up here for {recentMentionsRetentionDays} days."
@@ -22978,12 +23654,9 @@ msgstr "Traka izbornika"
 msgid "Menu keybinds"
 msgstr "Prečaci izbornika"
 
-#. Fallback role label used in screen-reader message summaries.
-#: src/features/channel/components/ChannelMessage.tsx
-msgid "message"
-msgstr "poruka"
-
+#. Screen reader role name read for each message in a channel, in place of "article".
 #. Short label in the inputs tab. Keep it concise.
+#: src/features/channel/components/ChannelMessage.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
 msgid "Message"
 msgstr "Poruka"
@@ -23021,6 +23694,11 @@ msgstr "Poruka u #{channelName}"
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Message action bar"
 msgstr "Traka radnji poruke"
+
+#. Screen reader label for the row of buttons (react, reply, more) shown on a focused or hovered message.
+#: src/features/channel/components/MessageActionBar.tsx
+msgid "Message actions"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -23087,11 +23765,6 @@ msgstr "Uređivanje poruka"
 msgid "Message forwarded"
 msgstr "Poruka proslijeđena"
 
-#. Short label in the channel and chat message group. Keep it concise.
-#: src/features/channel/components/MessageGroup.tsx
-msgid "Message group"
-msgstr "Grupa poruka"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Message groups"
@@ -23150,16 +23823,6 @@ msgstr "poveznica na poruku"
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Message link"
 msgstr "Poveznica na poruku"
-
-#. Short label in the channel and chat messages. Keep it concise.
-#: src/features/channel/components/ChannelMessages.tsx
-msgid "Message list"
-msgstr "Popis poruka"
-
-#. Label in the channel and chat messages. Preserve {channelName}; it is inserted by code.
-#: src/features/channel/components/ChannelMessages.tsx
-msgid "Message list for {channelName}"
-msgstr "Popis poruka za {channelName}"
 
 #. Audit log entry label. A message was pinned in a channel.
 #: src/features/app/config/AuditLogConstants.ts
@@ -23264,6 +23927,11 @@ msgstr "Učitavanje poruka nije uspjelo"
 msgid "Messages from people you've blocked don't show up in channels at all"
 msgstr "Poruke osoba koje ste blokirali uopće se ne prikazuju u kanalima"
 
+#. Screen reader label for the list of messages in a community channel or thread. Preserve {channelName}; it is inserted by code.
+#: src/features/channel/components/ChannelMessages.tsx
+msgid "Messages in {channelName}"
+msgstr ""
+
 #. Label in the sensitive content tab.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Messages in community channels"
@@ -23283,6 +23951,11 @@ msgstr "Poruke objavljene u ovim kanalima za objave kopiraju se ovdje."
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "Messages published in these announcement channels are copied into your channels."
 msgstr "Poruke objavljene u ovim kanalima za objave kopiraju se u vaše kanale."
+
+#. Screen reader label for the list of messages in a direct message or group. recipientName is the person or group name.
+#: src/features/channel/components/ChannelMessages.tsx
+msgid "Messages with {recipientName}"
+msgstr ""
 
 #. Plutonium page comparison row label for the bookmark limit.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -23611,7 +24284,9 @@ msgstr "Više"
 msgid "More about this image"
 msgstr "Više o ovoj slici"
 
+#. Accessible label of the button that opens more actions for a gift in the gift inventory.
 #. Short label in the user profile modal. Keep it concise.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "More actions"
 msgstr "Više radnji"
@@ -23650,6 +24325,11 @@ msgstr "Više opcija"
 #: src/features/theme_settings/components/QuickCssReference.tsx
 msgid "More options for {name}"
 msgstr "Više opcija za {name}"
+
+#. Accessible label of the menu button in the stage header with Edit topic and End stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "More stage options"
+msgstr ""
 
 #. Submenu label that contains additional sticker context menu actions.
 #: src/features/ui/action_menu/items/ExpressionMenuConfig.ts
@@ -23725,6 +24405,11 @@ msgstr "Kretanje unatrag kroz povijest stranica"
 msgid "Move back through viewed channel history"
 msgstr "Kretanje unatrag kroz povijest pregledanih kanala"
 
+#. Keyboard shortcut action label shown in the shortcuts list and keybind editor. The sections are the community list, the channel list, your user area, the messages, the message composer and the member list. Keep short, sentence case.
+#: src/features/input/state/input_keybind/shared.ts
+msgid "Move between sections of the app"
+msgstr ""
+
 #. Row in the quick CSS editor shortcuts dialog.
 #: src/features/theme_settings/components/QuickCssShortcutsModal.tsx
 msgid "Move between the editor and the app"
@@ -23791,6 +24476,11 @@ msgstr "Pomakni red gore ili dolje kad kursor nije na broju"
 #: src/features/ui/action_menu/FavoritesChannelContextMenu.tsx
 msgid "Move to"
 msgstr "Premjesti u"
+
+#. Menu item that moves a stage speaker back to the audience and turns off their camera and screen share. Moderators can use it on other speakers.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Move to audience"
+msgstr ""
 
 #. Submenu label that moves the selected participant or content into another channel.
 #. Submenu label that moves the selected participant or content into another channel.
@@ -24034,6 +24724,11 @@ msgstr "Isključi mikrofon ostalim članovima u glasovnim kanalima za sve."
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Mute sounds"
 msgstr "Isključi zvukove"
+
+#. Button for a stage listener that silences the stage for them only.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Mute stage"
+msgstr ""
 
 #. Action that mutes notifications and unread badges for a thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -24515,6 +25210,16 @@ msgstr "New Hampshire"
 msgctxt "us-state"
 msgid "New Jersey"
 msgstr "New Jersey"
+
+#. Menu action on a sent gift in the gift inventory. Makes a new link and the old link stops working at once.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "New link"
+msgstr ""
+
+#. Toast after making a new gift link.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "New link made. The old link no longer works."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Tooltip on the new message button at the top of the DM list.
@@ -25129,6 +25834,11 @@ msgstr "Nemate komplet za oporavak? Zatražite od administratora ove instance po
 msgid "No remaining recipients to create a group DM with."
 msgstr "Nema preostalih primatelja za stvaranje grupne izravne poruke."
 
+#. Title of the empty requests to speak panel that stage moderators see when nobody is asking to speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "No requests"
+msgstr ""
+
 #. Error thrown when a message search returns an empty HTTP body. Reaches the user as a toast or inline error.
 #: src/features/search/utils/SearchUtils.ts
 msgid "No response body received"
@@ -25242,8 +25952,8 @@ msgstr "Još nema naljepnica"
 msgid "No system channel"
 msgstr "Nema sistemskog kanala"
 
-#. Screen-reader fragment indicating the message has no text body. Lowercase because it appears inside a longer sentence.
-#: src/features/channel/components/ChannelMessage.tsx
+#. Screen reader fragment indicating the message has no text body. Lowercase because it appears inside a longer sentence.
+#: src/features/messaging/utils/MessageAccessibleName.ts
 msgid "no text content"
 msgstr "nema tekstualnog sadržaja"
 
@@ -25323,10 +26033,20 @@ msgstr "Prijave u aplikaciji bez učinka"
 msgid "No, every username is unique"
 msgstr "Ne, svako korisničko ime je jedinstveno"
 
+#. Button in the dialog when the last stage moderator disconnects. Disconnects and keeps the stage live.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "No, just disconnect"
+msgstr ""
+
 #. Setup wizard option that keeps attachments until someone deletes them.
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "No, keep everything"
 msgstr "Ne, zadrži sve"
+
+#. One-line description of the gift inventory section with bought gifts that have not been sent yet.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Nobody can claim these until you send them."
+msgstr ""
 
 #. Description of leaving personal notes off in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
@@ -25342,6 +26062,16 @@ msgstr "Nitko se ne može sam registrirati. Poveznice za pozivnice izrađujete n
 #: src/features/channel/components/MessageReactionsSheet.tsx
 msgid "Nobody has reacted with this yet."
 msgstr "Nitko još nije reagirao ovim emojijem."
+
+#. Shown in the audience section of a stage when nobody is listening.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Nobody is listening yet."
+msgstr ""
+
+#. Shown in the speakers section of a live stage when nobody is on stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Nobody is speaking right now."
+msgstr ""
 
 #: src/features/channel/components/guild_members_page/MembersTableEmptyState.tsx
 msgid "Nobody matches that search."
@@ -25450,6 +26180,11 @@ msgstr "Nije dodijeljeno"
 msgid "Not available"
 msgstr "Nije dostupno"
 
+#. Status of a gift in the downloaded spreadsheet of gift links. The link works and nobody has claimed it.
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Not claimed yet"
+msgstr ""
+
 #. Explanation in the desktop update window when the computer has no free disk space left for the update files.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Not enough disk space to install the update"
@@ -25475,6 +26210,7 @@ msgstr "Nije pronađeno"
 msgid "Not listed."
 msgstr "Niste na zidu."
 
+#. Button in the bar above the message box that hides the send gift question. The gift stays ready to send.
 #. Button that cancels a subscription billing change.
 #. Button that dismisses the optional passkey offer.
 #. Quiet secondary button that skips one macOS permission for now.
@@ -25491,6 +26227,7 @@ msgstr "Niste na zidu."
 #: src/features/auth/components/modals/AuthenticatorOfferModal.tsx
 #: src/features/auth/passkey_migration/PasskeyUpdateModal.tsx
 #: src/features/auth/state/NewDeviceMonitoring.tsx
+#: src/features/gift/components/ChatGiftSendBar.tsx
 #: src/features/permissions/system/components/MacPermissionPrompt.tsx
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 #: src/features/user/components/RecoveryKitReminderGate.tsx
@@ -25662,6 +26399,11 @@ msgstr "Obavijesti nisu podržane"
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "Notify"
 msgstr "Obavijesti"
+
+#. Switch in the start stage dialog that mentions everyone in the community when the stage starts.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Notify @everyone"
+msgstr ""
 
 #. Description text in the channel and chat autocomplete mention. Keep the tone plain and specific.
 #: src/features/channel/components/AutocompleteMention.tsx
@@ -25905,6 +26647,16 @@ msgstr "Jedna zajednica"
 msgid "One community, {name}"
 msgstr "Jedna zajednica, {name}"
 
+#. Accessible label of the button that lowers the number of gifts to buy or send by one.
+#: src/features/gift/components/GiftQuantityStepper.tsx
+msgid "One gift fewer"
+msgstr ""
+
+#. Accessible label of the button that raises the number of gifts to buy or send by one.
+#: src/features/gift/components/GiftQuantityStepper.tsx
+msgid "One gift more"
+msgstr ""
+
 #. Error message in the message send failed modal.
 #: src/features/messaging/components/alerts/MessageSendFailedModal.tsx
 msgid "One or more attachments couldn't be read or uploaded. The file may have been moved or deleted. Add it again and retry."
@@ -25997,6 +26749,16 @@ msgstr "Samo vas prijatelji mogu nazvati (preporučeno)"
 msgid "Only letters, numbers, and underscores"
 msgstr "Samo slova, brojevi i podvlake"
 
+#. Shown on a gift and as a claim error when the sender chose that only members of one community can claim it. communityName is the community name.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Only members of {communityName} can claim this gift."
+msgstr ""
+
+#. Claim error when only members of one community can claim a gift and the community name is not known.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Only members of the community this gift is for can claim it."
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/CloneAllowedToggle.tsx
 msgid "Only members with the \"{manageCommunityPermissionLabel}\" permission can change this."
 msgstr "Samo članovi s dopuštenjem „{manageCommunityPermissionLabel}” mogu ovo promijeniti."
@@ -26015,6 +26777,11 @@ msgstr "Ovu oznaku mogu dodati ili ukloniti samo moderatori."
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Only moderators can use this tag"
 msgstr "Samo moderatori mogu koristiti ovu oznaku"
+
+#. Gift claim rule label. When on, people who already have the paid plan cannot claim the gift. premiumProductName is the paid plan name.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Only people without {premiumProductName}"
+msgstr ""
 
 #. Registration mode option where only people with an invite link can sign up.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
@@ -26059,6 +26826,11 @@ msgstr "Prikazuj pretpreglede poruka samo za izravne poruke s nepročitanim poru
 #: src/features/voice/components/StreamSettingsMenuContent.tsx
 msgid "Only speakers"
 msgstr "Samo zvučnici"
+
+#. Line under the "requested to speak" message in the stage chat. That message is shown only to stage moderators and only on their device.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Only stage moderators can see this."
+msgstr ""
 
 #. Tooltip on the 2FA-for-moderation switch in the community moderation settings tab when the viewer is not the owner. Plain explanatory tone.
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
@@ -26565,6 +27337,11 @@ msgstr "Otvori postavke"
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "Open software center"
 msgstr "Otvori centar za softver"
+
+#. Button on the profile card that shows someone is in a stage channel. Shown when you are already in the same stage.
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "Open stage"
+msgstr ""
 
 #. Action that opens the sticker URL in an external browser.
 #: src/features/ui/action_menu/items/ExpressionMenuConfig.ts
@@ -27415,11 +28192,6 @@ msgstr "Pauzirano dok su vaša značka, unos na zidu i uloga Operator uklonjeni.
 msgid "Paused. The person who followed this channel can no longer see it. Follow it again to resume."
 msgstr "Pauzirano. Osoba koja je pratila ovaj kanal ga više ne može vidjeti. Ponovno ga pratite da biste nastavili."
 
-#. Description at the top of the gift purchase dialog.
-#: src/features/premium/components/modals/GiftPlutoniumModal.tsx
-msgid "Pay once and get a gift link to share. Gifts never renew."
-msgstr "Platite jednom i dobijte poveznicu za poklon koju možete podijeliti. Pokloni se nikada ne obnavljaju."
-
 #. Plutonium subscription payment method picker description for Brazil. Explains Pix recurring vs falling back to a card.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "Pay with {pixPaymentMethod} Automático to authorize recurring charges directly from your Brazilian bank. Or choose \"Use card\" to enter a credit card on {paymentProviderName}'s next screen."
@@ -27716,6 +28488,11 @@ msgstr "Dopuštenja"
 msgid "Permissions for {0}"
 msgstr "Dopuštenja za {0}"
 
+#. Accessible label of the field in the send dialog that picks the one person who can claim the gift.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Person"
+msgstr ""
+
 #. Report flow: section heading above the card of the person being reported.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgid "Person you're reporting"
@@ -27782,6 +28559,11 @@ msgstr "Odaberite plan i vaše pogodnosti aktivirat će se čim dovršite plaća
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a reverse image search provider"
 msgstr "Odaberite pružatelja obrnute pretrage slika"
+
+#. Line under the Start stage option that stage moderators see on a stage that has not started.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Pick a topic and go live."
+msgstr ""
 
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
@@ -27946,8 +28728,10 @@ msgstr "Obavijest o odgovoru"
 msgid "Ping: {currentLatency}ms"
 msgstr "Ping: {currentLatency} ms"
 
+#. Screen reader fragment for a pinned message. Lowercase because it appears inside a longer sentence.
 #. Screen-reader fragment announcing that the DM list row is pinned. Lowercase fragment.
 #: src/features/channel/components/direct_message/DMListItem.tsx
+#: src/features/messaging/utils/MessageAccessibleName.ts
 msgid "pinned"
 msgstr "prikvačeno"
 
@@ -28135,6 +28919,11 @@ msgstr "Poljski"
 msgid "Pop back in"
 msgstr "Vrati u glavni prozor"
 
+#. Button next to the stage controls, or stage menu item at narrow widths, that opens the stage in a separate window.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Pop out"
+msgstr ""
+
 #. Tooltip / aria label on the voice call footer button that opens the call in a separate window.
 #: src/features/voice/components/VoiceCallCornerControls.tsx
 msgid "Pop out call"
@@ -28199,6 +28988,11 @@ msgstr "Objavi"
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Post guidelines"
 msgstr "Smjernice za objave"
+
+#. Button in the gift send dialog that posts the gift in the channel the dialog was opened from.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Post in #{channelName}"
+msgstr ""
 
 #. Toast after the forum post link was copied.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -28840,13 +29634,7 @@ msgstr "Kupite poklone {premiumProductName} za nekoga drugog"
 msgid "Purchase history"
 msgstr "Povijest kupnje"
 
-#. placeholder {0}: getFormattedShortDate(new Date(gift.created_at))
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Purchased {0}"
-msgstr "Kupljeno {0}"
-
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Purchased gifts"
 msgstr "Kupljeni pokloni"
@@ -29165,6 +29953,11 @@ msgstr "Radio gumbi omogućuju odabir jedne opcije iz grupe."
 msgid "Radio group"
 msgstr "Radio grupa"
 
+#. Tooltip of the disabled hand button for a stage listener when the moderators do not allow requests to speak.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Raising your hand is turned off"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Rate"
@@ -29269,6 +30062,13 @@ msgstr "Pročitaj obavijest o privatnosti za push relej"
 msgid "Reading speed"
 msgstr "Brzina čitanja"
 
+#. Heading of the gift inventory section with bought gifts that have not been sent yet.
+#. Status of a gift in the downloaded spreadsheet of gift links. The gift has no working link.
+#: src/features/gift/utils/GiftLinkExport.ts
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Ready to send"
+msgstr ""
+
 #. Heading of the closing call to action on the Plutonium page for people without the paid tier.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Ready to upgrade?"
@@ -29357,7 +30157,7 @@ msgstr "Nedavna pretraživanja"
 msgid "Recently active"
 msgstr "Nedavno aktivni"
 
-#. placeholder {0}: ChannelUtils.getIcon(channel, {size: 16, className: styles.channelIcon})
+#. placeholder {0}: renderChannelIcon(channel)
 #. placeholder {1}: channel.name
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "Recipients will be taken to {0} <0>{1}</0>"
@@ -29444,6 +30244,7 @@ msgstr "Ključ za oporavak"
 msgid "Recovery kit"
 msgstr "Komplet za oporavak"
 
+#. Confirm button that redeems a gift on your own account.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 #: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
@@ -29467,7 +30268,6 @@ msgid "Redeem a gift code for your account"
 msgstr "Iskoristite kod za poklon na svojem računu"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 #: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
 msgid "Redeem for yourself"
 msgstr "Iskoristi za sebe"
@@ -29482,14 +30282,15 @@ msgstr "Iskoristi kod za poklon"
 msgid "Redeem gift code form"
 msgstr "Obrazac za iskorištavanje koda za poklon"
 
-#. placeholder {0}: getFormattedShortDate(new Date(gift.redeemed_at!))
+#. Menu action on a gift length in the gift inventory. Redeems one unsent gift of that length on your own account.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Redeemed {0}"
-msgstr "Iskorišteno {0}"
+msgid "Redeem one for yourself"
+msgstr ""
 
+#. Title of the confirmation before the buyer redeems one of their own gifts.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Redeemed by {redeemerTag}"
-msgstr "Iskoristio/la {redeemerTag}"
+msgid "Redeem this gift for yourself?"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ApplicationsIndex.ts
@@ -30409,6 +31210,11 @@ msgstr "Odgovori na poruku ispod"
 msgid "Reply to messages above or below"
 msgstr "Odgovori na poruke iznad ili ispod"
 
+#. Screen reader fragment in the spoken summary of a message that replies to another message. Lowercase because it appears inside a longer sentence. authorName is who wrote the message being replied to.
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "replying to {authorName}"
+msgstr ""
+
 #. TTS sentence spoken for a reply message. {replyAuthorName} is the original author, {authorName} is the replier, {formatted} is the speakable message body.
 #: src/features/voice/utils/TtsTextFormatter.ts
 msgid "Replying to {replyAuthorName}, {authorName} said: {formatted}"
@@ -30507,6 +31313,13 @@ msgstr "Zatražite novu poveznicu za poništavanje lozinke"
 msgid "Request export"
 msgstr "Zatraži izvoz"
 
+#. Permission name: allows members in the audience of a stage channel to ask to become a speaker. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Tooltip of the hand button for a stage listener. Asks the moderators to let them speak.
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Request to speak"
+msgstr ""
+
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthScopesStep.tsx
 msgid "Requested scopes"
 msgstr "Zatraženi opsezi"
@@ -30515,6 +31328,16 @@ msgstr "Zatraženi opsezi"
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "Requests"
 msgstr "Zahtjevi"
+
+#. Heading of the list of stage listeners who asked to speak. Also the label of the button that opens it. Shown to stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Requests to speak"
+msgstr ""
+
+#. Line under No requests in the empty requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Requests to speak will show up here."
+msgstr ""
 
 #. Switch label in the community moderation settings tab. Requires moderators to have two-factor auth enabled before they can ban, kick, time out, or delete messages. Security-sensitive; keep tone plain.
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
@@ -31511,6 +32334,7 @@ msgstr "Zasićenost"
 #. Button or menu action label in the rename channel modal. Keep it concise.
 #. Button that saves the Operators' wall settings.
 #. Button that saves the forum tag editor or tag picker.
+#. Confirm button of the edit topic dialog for a live stage.
 #. Confirm button on the alert shown before saving an edit to a published announcement message.
 #. Save button in the community-folder settings modal footer.
 #: src/features/app/components/dialogs/shared/MobileSettingsComponents.tsx
@@ -31536,6 +32360,7 @@ msgstr "Zasićenost"
 #: src/features/user/components/modals/NoteEditSheet.tsx
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
+#: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Save"
 msgstr "Spremi"
 
@@ -32628,8 +33453,12 @@ msgstr "Nadjačavanje samostalnog načina rada"
 msgid "Self-serve refunds are available within 3 days of payment, once every 30 days. Refunding a subscription cancels it. If you are a consumer in the EU, the EEA, the UK or Brazil, you can <0>withdraw</0> until your withdrawal period ends, even after {premiumProductName} starts. Please ask for a refund before you dispute a charge. A dispute about a wrong or unauthorized charge never leads to action against your account, and <1>our terms</1> list the only cases where a dispute can. {PAYMENT_PROVIDER_NAME} handles payment securely. We never see your full card number."
 msgstr "Samoposlužni povrati dostupni su u roku od 3 dana od plaćanja, jednom svakih 30 dana. Povratom novca za pretplatu ona se otkazuje. Ako ste potrošač u EU, EGP-u, Ujedinjenom Kraljevstvu ili Brazilu, možete <0>odustati od ugovora</0> do isteka roka za odustajanje, čak i nakon što {premiumProductName} započne. Molimo zatražite povrat novca prije nego što uložite prigovor na naplatu. Prigovor zbog pogrešne ili neovlaštene naplate nikada ne dovodi do mjera protiv vašeg računa, a <1>naši uvjeti</1> navode jedine slučajeve u kojima prigovor može do njih dovesti. {PAYMENT_PROVIDER_NAME} sigurno obrađuje plaćanja. Nikada ne vidimo broj vaše kartice u cijelosti."
 
+#. Button in the bar above the message box that sends the gift just bought into the conversation.
+#. Button in the gift send dialog that sends the gift in the direct message the dialog was opened from.
 #. Button or menu action label in the share theme modal. Keep it concise.
 #. Send-message button label in the voice message composer modal.
+#: src/features/gift/components/ChatGiftSendBar.tsx
+#: src/features/gift/components/GiftSendModal.tsx
 #: src/features/theme/components/modals/ShareThemeModal.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 #: src/features/voice/components/VoiceMessageComposerModal.tsx
@@ -32641,6 +33470,11 @@ msgstr "Pošalji"
 msgid "Send ({selectedCount}/{selectionLimit})"
 msgstr "Pošalji ({selectedCount}/{selectionLimit})"
 
+#. Title of the dialog that sends one gift when only one gift length is ready. duration is the gift length such as "1 month of Plutonium".
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Send {duration}"
+msgstr ""
+
 #. Slash-command description for /dm. Sends a direct message to a user.
 #: src/features/devtools/hooks/useCommands.ts
 msgid "Send a direct message to a user."
@@ -32650,6 +33484,11 @@ msgstr "Pošalji izravnu poruku korisniku."
 #: src/features/relationship/utils/RelationshipActionUtils.tsx
 msgid "Send a friend request to {userName}, or use the staff override to add them immediately."
 msgstr "Pošaljite zahtjev za prijateljstvo korisniku {userName} ili upotrijebite nadjačavanje osoblja da ga odmah dodate."
+
+#. Title of the dialog that sends a gift from the gift list to a person, a community or anyone with the link.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Send a gift"
+msgstr ""
 
 #. Placeholder of the message box inside a forum post. name is the post title.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -32700,9 +33539,19 @@ msgstr "Pošalji poruku radnje (prikazuje se kurzivom)."
 msgid "Send animation"
 msgstr "Pošalji animaciju"
 
+#. Button after a gift was sent. Keeps the same settings and clears the person to send the next gift.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Send another"
+msgstr ""
+
 #: src/features/moderation/components/report/ReportStepComplete.tsx
 msgid "Send another report"
 msgstr "Pošalji još jednu prijavu"
+
+#. Button in the gift send dialog that sends the gift to the chosen person in a direct message.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "Send as DM"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -32746,9 +33595,11 @@ msgstr "Pošalji GIF {title}"
 #. Action label for sending a gift to a friend.
 #. Button or menu action label in the channel and chat mobile textarea plus bottom sheet. Keep it concise.
 #. Plus menu item that opens the gift purchase flow.
+#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/channel/components/textarea/MobileTextareaPlusBottomSheet.tsx
 #: src/features/channel/components/textarea/TextareaPlusMenu.tsx
 #: src/features/expressions/components/modals/GiftSendToFriendModal.tsx
+#: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
 msgid "Send gift"
 msgstr "Pošalji poklon"
 
@@ -32804,6 +33655,11 @@ msgstr "Slati obavijesti u mobilne aplikacije Fluxera?"
 msgid "Send offer"
 msgstr "Pošalji ponudu"
 
+#. Button on a gift length in the gift inventory. Opens the send dialog with the oldest unsent gift of that length.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Send one"
+msgstr ""
+
 #. Switch in the Operators' wall settings. When on, new profile names and avatars go to the Operators' wall right away.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Send profile changes to the wall"
@@ -32827,6 +33683,11 @@ msgstr "Pošalji poveznicu za ponovno postavljanje"
 #: src/features/channel/components/pickers/memes/MemeGridItem.tsx
 msgid "Send saved media {memeName}"
 msgstr "Pošalji spremljeni medij {memeName}"
+
+#. Button on a gift length in the gift inventory. Opens the send dialog to make links for several gifts of that length at once.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Send several"
+msgstr ""
 
 #. Permission description in the role/permission editor for the Send TTS Messages permission. Keep "text-to-speech" spelled out for clarity. "/tts" is a literal command prefix typed in the message box and must not be translated.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -32855,6 +33716,11 @@ msgstr "Pošalji kod za provjeru"
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Send voice message"
 msgstr "Pošalji glasovnu poruku"
+
+#. Settings search entry description. One-line summary of what the settings search entry controls.
+#: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
+msgid "Send your gifts and choose who can claim them"
+msgstr ""
 
 #. Field label in the voice connection status popout. Shows total current outbound media bitrate.
 #: src/features/voice/components/voice_connection_status/shared.ts
@@ -32898,7 +33764,9 @@ msgid "Sensitive media"
 msgstr "Osjetljivi medijski sadržaj"
 
 #. Generic short status label confirming an item (invite, gift, theme link) was sent.
+#. Heading of the gift inventory section with gifts that have a working link and have not been claimed yet.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Sent"
 msgstr "Poslano"
 
@@ -32906,6 +33774,11 @@ msgstr "Poslano"
 #: src/features/channel/components/direct_message/DMListItem.tsx
 msgid "Sent an attachment"
 msgstr "Poslao/la privitak"
+
+#. Settings section label for gifts that were sent and not claimed yet.
+#: src/features/user/components/settings_utils/section_registry/GeneralSettingsSections.ts
+msgid "Sent gifts"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -33347,6 +34220,11 @@ msgstr "Postavljen je sistemski kanal na {channel}"
 msgid "Set the topic to {text}"
 msgstr "Postavljena je tema na {text}"
 
+#. Activity log detail row under a started stage. Past tense record, never an instruction. {topic} is the stage topic, shown as quoted text by the app.
+#: src/features/guild/utils/guild_tabs/audit_log/AuditLogStagePresentation.ts
+msgid "Set the topic to {topic}"
+msgstr ""
+
 #. Activity log detail line under a community settings update, shown when the community got a vanity URL, its custom invite link, when it had none. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. Set is past tense here. {code} is the new vanity URL code, shown as boxed text.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Set the vanity URL to {code}"
@@ -33541,10 +34419,6 @@ msgstr "Podijeliti glasovnu aktivnost sa svim prijateljima?"
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Share what our team needs to assess this."
 msgstr "Podijelite ono što je našem timu potrebno za procjenu."
-
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "Share with a friend"
-msgstr "Podijeli s prijateljem"
 
 #. Title of the modal shown on web before the browser screen picker opens. The user picks stream quality here first.
 #. Voice control button or tooltip label for starting screen sharing.
@@ -34121,6 +34995,11 @@ msgstr "Prikaži probleme"
 msgid "Show quick reactions"
 msgstr "Prikaži brze reakcije"
 
+#. Tooltip of the stage header button that opens the requests to speak panel for stage moderators.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Show requests"
+msgstr ""
+
 #. Short label for an advanced message input preference.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedChatControls.tsx
 msgid "Show saved media in expression autocomplete"
@@ -34651,6 +35530,16 @@ msgstr "Preskoči ovaj korak"
 msgid "Skip to content"
 msgstr "Preskoči na sadržaj"
 
+#. Skip link for keyboard and screen reader users. Moves focus to the box where you type a message.
+#: src/app/SkipToContentLink.tsx
+msgid "Skip to message composer"
+msgstr ""
+
+#. Skip link for keyboard and screen reader users. Moves focus to the newest message in the open channel.
+#: src/app/SkipToContentLink.tsx
+msgid "Skip to messages"
+msgstr ""
+
 #. Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Sky blue"
@@ -34916,6 +35805,11 @@ msgstr "Neke korisnike nije moguće dodati"
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Someone gifted you {premiumProductName}. Your perks stay active until {date}."
 msgstr "Netko vam je poklonio {premiumProductName}. Vaše pogodnosti ostaju aktivne do {date}."
+
+#. Error when the sender changes a gift while another person is claiming it at the same moment.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "Someone is claiming this gift right now. Try again in a moment."
+msgstr ""
 
 #. Generic error modal title for an unexpected failure.
 #: src/features/auth/flow/HandoffCodeDisplay.tsx
@@ -35230,12 +36124,29 @@ msgstr "Izgovaranje poruka"
 msgid "Speak now. Press Stop when you are done, and you can trim the recording afterwards."
 msgstr "Govorite sada. Kada završite, pritisnite „Zaustavi”, a snimku poslije možete obrezati."
 
+#. Button for a stage moderator in the audience that puts them on stage right away.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speak on stage"
+msgstr ""
+
 #. Fallback speaker label in the voice settings menu when the OS does not report a device name.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#. Status in the voice panel while you are on stage and can talk.
 #: src/features/user/components/settings_utils/section_registry/VoiceVideoSections.ts
+#: src/features/voice/utils/StageMessageDescriptors.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Speaker"
 msgstr "Zvučnik"
+
+#. Heading above the people who can talk in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speakers"
+msgstr ""
+
+#. Body of the confirmation dialog before a moderator ends a live stage, when the moderator cannot disconnect people.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Speakers move to the audience and nobody is disconnected."
+msgstr ""
 
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
@@ -35322,8 +36233,8 @@ msgstr "Pozadinska slika"
 msgid "Splash images cannot be animated. Use a static image."
 msgstr "Pozadinske slike ne mogu biti animirane. Koristite statičnu sliku."
 
-#. TTS substitution token spoken in place of spoiler-tagged content. Lowercase, mid-sentence.
-#: src/features/voice/utils/TtsTextFormatter.ts
+#. Word read aloud by screen readers and text to speech in place of hidden spoiler text. Lowercase because it appears inside a longer sentence.
+#: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "spoiler"
 msgstr "spojler"
 
@@ -35404,6 +36315,75 @@ msgstr "Stack traceovi"
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
 msgstr "Kontrole za osoblje"
+
+#. Channel type chip label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Channel type option in the create channel modal. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#. Section heading in the permission editor for permissions that only apply to stage channels. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/app/components/layout/MobileBottomNav.tsx
+#: src/features/channel/utils/ChannelCreateModalUtils.ts
+#: src/features/channel/utils/ChannelUtils.tsx
+#: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Stage"
+msgstr ""
+
+#. Channel type chip label for a mature-content stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/channel/utils/ChannelUtils.tsx
+msgid "Stage (mature)"
+msgstr ""
+
+#. Generic channel-type token used inside a wider delete confirmation string.
+#. Lowercase channel type label used inside channel-list accessible text. A stage is a live event where a few speakers talk.
+#: src/features/app/components/layout/ChannelItem.tsx
+#: src/features/ui/action_menu/items/ChannelMenuItems.tsx
+msgid "stage channel"
+msgstr ""
+
+#. Generic label for a stage channel type. A stage channel is a voice channel where a few speakers talk and everyone else listens.
+#: src/features/i18n/utils/CommonMessageDescriptors.ts
+msgid "Stage channel"
+msgstr ""
+
+#. Activity log action filter option for stages that were ended.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage ended"
+msgstr ""
+
+#. Overlay text shown in the in-app stage area while the stage view is in a separate popped-out window.
+#: src/features/voice/components/popout/PoppedOutOverlay.tsx
+msgid "Stage is popped out"
+msgstr ""
+
+#. Tooltip on the badge that marks a stage moderator on a speaker tile.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Stage moderator"
+msgstr ""
+
+#. Activity log action filter option for stages that were started in a stage channel.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage started"
+msgstr ""
+
+#. Label of the topic field in the start stage and edit topic dialogs.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Stage topic"
+msgstr ""
+
+#. Activity log action filter option for live stages whose topic was changed.
+#: src/features/app/config/AuditLogConstants.ts
+msgid "Stage updated"
+msgstr ""
+
+#. Aria label for the compact stage view. {statusText} is one of the connection status strings.
+#: src/features/voice/components/compact_voice_call_view/shared.ts
+msgid "Stage. {statusText}."
+msgstr ""
+
+#. Error shown when someone tries to join a stage channel while stages are turned off for the community.
+#. Toast shown when stage channels are turned off for the community or the instance.
+#: src/features/voice/commands/StageCommands.ts
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "Stages aren't available in this community right now."
+msgstr ""
 
 #. Short label in the hdr tab. Keep it concise.
 #: src/features/user/components/modals/tabs/appearance_tab/AppearanceTabHdrTab.tsx
@@ -35553,6 +36533,11 @@ msgstr "Započni dijeljenje"
 msgid "Start speaking"
 msgstr "Započni čitanje"
 
+#. Button for stage moderators that starts a live stage in a stage channel.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Start stage"
+msgstr ""
+
 #. Button in the dialog offering to start a call in peer-to-peer mode. Starts an ordinary call that goes through a server instead.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Start standard call"
@@ -35628,7 +36613,9 @@ msgstr "Pokretanje"
 msgid "Static Neko"
 msgstr "Statični Neko"
 
+#. Column heading in the downloaded spreadsheet of gift links. Whether each gift was claimed.
 #. Tray menu submenu title for the user presence status picker.
+#: src/features/gift/utils/GiftLinkExport.ts
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Status"
 msgstr "Status"
@@ -35715,9 +36702,7 @@ msgid "Stereo microphone"
 msgstr "Stereo mikrofon"
 
 #. Label for the has:sticker filter option in the mobile channel search sheet.
-#. Screen-reader fragment listing one sticker on a message. Lowercase because it appears inside a longer sentence.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
-#: src/features/channel/components/ChannelMessage.tsx
 msgid "sticker"
 msgstr "naljepnica"
 
@@ -35876,10 +36861,20 @@ msgstr "Zaustavi"
 msgid "Stop being an announcement channel?"
 msgstr "Više ne koristiti ovaj kanal za objave?"
 
+#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/user/components/settings_utils/search_index/GiftInventoryIndex.ts
+msgid "Stop gift link"
+msgstr ""
+
 #. Confirmation prompt in advanced settings.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedChatControls.tsx
 msgid "Stop hiding muted channels by default?"
 msgstr "Prestati skrivati utišane kanale po zadanim postavkama?"
+
+#. Menu action on a sent gift in the gift inventory. The link stops working and the gift goes back to ready to send.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Stop link"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/components/MicTestSection.tsx
 msgid "Stop mic test"
@@ -36994,6 +37989,11 @@ msgstr "Taj račun trenutačno ne može primiti propusnicu, na primjer zato što
 msgid "That code is not valid on {instanceHost}. Check the code in the {productName} app and try again."
 msgstr "Taj kod nije valjan na {instanceHost}. Provjerite kod u aplikaciji {productName} i pokušajte ponovno."
 
+#. Calm error under the date of birth field when the date is less than 5 years ago, today or in the future, which usually means the wrong year was picked.
+#: src/features/auth/flow/DateOfBirthField.tsx
+msgid "That date of birth doesn't look right. Check the year."
+msgstr ""
+
 #. Body of the passkey page after the passkey prompt failed or was dismissed. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyBridgePage.tsx
 msgid "That didn't work. Try again or cancel."
@@ -37196,6 +38196,11 @@ msgstr "Sljedeće osobe nije moguće dodati u ovu grupnu izravnu poruku:"
 msgid "The gift code stops working, and if someone redeemed it, they lose the time it gave them."
 msgstr "Kod poklona prestaje raditi, a ako ga je netko iskoristio, gubi vrijeme koje je njime dobio."
 
+#. Shown in the gift send dialog when the gift link was made but posting or copying it failed.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "The gift link is ready, but it couldn't be sent. Copy it and send it yourself."
+msgstr ""
+
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "The ID of a message."
@@ -37312,6 +38317,10 @@ msgid "The new price is already scheduled for {effectiveDate}."
 msgstr "Nova cijena već je zakazana za {effectiveDate}."
 
 #: src/features/channel/components/modals/ChannelDuplicateModal.tsx
+msgid "The new stage channel will reuse the permissions, participant limit, and bitrate from <0>{channelLabel}</0>."
+msgstr ""
+
+#: src/features/channel/components/modals/ChannelDuplicateModal.tsx
 msgid "The new voice channel will reuse the permissions, user limit, and bitrate from <0>{channelLabel}</0>."
 msgstr "Novi glasovni kanal preuzet će dopuštenja, ograničenje broja korisnika i brzinu prijenosa kanala <0>{channelLabel}</0>."
 
@@ -37348,6 +38357,11 @@ msgstr "Propusnica je sada vaša."
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The pass opens #operators to talk about self-hosting, bots and the API. Hampus, who created {productName}, joins in when he can."
 msgstr "Propusnica otvara #operators za razgovor o samostalnom hostingu, botovima i API-ju. Hampus, koji je stvorio {productName}, uključi se kad može."
+
+#. Error shown in the desktop app after a passkey sign-in prompt ends on a computer whose system prompt has no option to use a passkey from a phone. "Sign in with your browser" is the label of a button on the same screen.
+#: src/features/auth/utils/PasskeyErrorMessages.ts
+msgid "The passkey prompt ended. On this computer the app can't use a passkey from your phone. To use your phone, choose Sign in with your browser."
+msgstr ""
 
 #. Error shown when the browser passkey prompt ends without a passkey.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
@@ -37434,6 +38448,23 @@ msgstr "Veličina avatara u pikselima."
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "Mala slika na kartici preglednika. Upotrijebite kvadratni PNG, najmanje 64 × 64 piksela i veličine do {size}."
+
+#. Plain text of the system message posted when a stage ends on its own. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "The stage {topic} ended."
+msgstr ""
+
+#. Plain text of the system message posted when a stage ends on its own.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "The stage ended."
+msgstr ""
+
+#. Toast shown when inviting or promoting a stage speaker would go over the speaker limit.
+#: src/features/voice/commands/StageCommands.ts
+msgid "The stage is full."
+msgstr ""
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
@@ -38203,9 +39234,20 @@ msgstr "Ovaj kod poklona možda nije važeći, možda je istekao ili je već isk
 msgid "This gift has already been claimed."
 msgstr "Ovaj je poklon već preuzet."
 
-#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
-msgid "This gift has been redeemed"
-msgstr "Ovaj je poklon iskorišten"
+#. Shown on a gift and as a claim error when the sender chose that people who already have the paid plan cannot claim it. premiumProductName is the paid plan name.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "This gift is for people who don't have {premiumProductName} yet."
+msgstr ""
+
+#. Shown on a gift and as a claim error when the sender chose one specific person who can claim it.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "This gift is for someone else."
+msgstr ""
+
+#. Shown on a gift and as a claim error when the sender set the gift link to stop working after a time.
+#: src/features/gift/utils/GiftMessageDescriptors.ts
+msgid "This gift link has expired."
+msgstr ""
 
 #. Title of the error modal shown when a group DM would exceed the maximum number of recipients.
 #: src/features/app/components/alerts/DmActionErrorModal.tsx
@@ -38516,6 +39558,11 @@ msgstr "Ovaj član više nije u zajednici. Osvježite i pokušajte ponovno."
 msgid "This member isn't connected to voice anymore."
 msgstr "Ovaj član više nije povezan s glasovnim kanalom."
 
+#. Toast shown when a stage action targets someone who has left the stage.
+#: src/features/voice/commands/StageCommands.ts
+msgid "This member isn't in the stage anymore."
+msgstr ""
+
 #. Forward dialog error shown when the forwarded message contains media that is only allowed in mature channels and the target channel is not a mature channel.
 #: src/features/app/components/dialogs/shared/UseForwardDestinations.ts
 msgid "This message can only be forwarded to mature channels"
@@ -38705,6 +39752,36 @@ msgstr "Ova poveznica za prijavu istekla je ili je već korištena."
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
 msgid "This sign-in request expired or was cancelled in the {productName} app. Start again from the app."
 msgstr "Ovaj zahtjev za prijavu istekao je ili je otkazan u aplikaciji {productName}. Pokušajte ponovno iz aplikacije."
+
+#. Error shown when the gateway this session is connected to does not support stage channels yet, for example during an update.
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
+msgstr ""
+
+#. Shown in a stage channel for a few minutes after the live stage ended.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage has ended"
+msgstr ""
+
+#. Shown in the speakers section to people still in a stage channel for a few minutes after the live stage ended.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage has ended."
+msgstr ""
+
+#. Shown in a stage channel when no stage is live. A stage is a live event where a few speakers talk to an audience.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "This stage hasn't started yet"
+msgstr ""
+
+#. Error shown when someone tries to join a stage channel that already has as many people as it can hold.
+#: src/features/voice/engine/media_engine_facade/shared.ts
+msgid "This stage is full right now. Try again in a little while."
+msgstr ""
+
+#. Toast shown when a stage action needs a live stage, for example when the stage ended or has not started yet.
+#: src/features/voice/commands/StageCommands.ts
+msgid "This stage isn't live."
+msgstr ""
 
 #. Label above the community a sticker comes from in the sticker info card.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
@@ -38916,6 +39993,11 @@ msgstr "Ovaj tekstualni logotip slabo se vidi na svijetloj naslovnoj traci."
 #: src/features/channel/utils/ChannelUtils.tsx
 msgid "Thread"
 msgstr "Nit"
+
+#. Screen reader fragment for a thread started from a message. threadName is the thread name, messageCount is text such as "4 messages".
+#: src/features/messaging/utils/MessageAccessibleName.ts
+msgid "thread {threadName}, {messageCount}"
+msgstr ""
 
 #. Activity log action filter option for threads that were started.
 #: src/features/app/config/AuditLogConstants.ts
@@ -39299,6 +40381,11 @@ msgstr "Poslano je previše kodova. Pričekajte {duration} i pokušajte ponovno.
 #: src/features/guild/components/alerts/MaxGuildsModal.tsx
 msgid "Too many communities"
 msgstr "Previše zajednica"
+
+#. Toast shown when raising a hand in a stage fails because too many people are already asking to speak.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Too many people are asking to speak right now."
+msgstr ""
 
 #: src/features/platform/transport/RestTransport.ts
 msgid "Too many requests. Try again later."
@@ -40558,6 +41645,11 @@ msgstr "Uključi obavijesti za favorite"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Unmute microphone"
 msgstr "Uključi mikrofon"
+
+#. Button for a stage listener that turns the stage sound back on for them.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Unmute stage"
+msgstr ""
 
 #. Action that unmutes a thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -42688,6 +43780,11 @@ msgstr "Čeka se istek usporenog načina rada u kanalu {forwardChannelDisplayNam
 msgid "Waiting for slowmode in one or more selected channels to expire."
 msgstr "Čeka se istek usporenog načina rada u jednom ili više odabranih kanala."
 
+#. Shown in the speakers section to listeners who joined a stage that has not started yet.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Waiting for the stage to start."
+msgstr ""
+
 #. Label in the messages tab.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
 msgid "Waiting for you to..."
@@ -43339,6 +44436,11 @@ msgstr "Što uključiti"
 msgid "What to search for."
 msgstr "Što tražiti."
 
+#. Placeholder of the topic field in the start stage dialog.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "What will you be talking about?"
+msgstr ""
+
 #. Informational overlay on your own screen-share tile while the shared screen or window sends no new frames, for example when it is static or minimised. Not an error.
 #: src/features/voice/components/VoiceParticipantTile.tsx
 msgid "What you're sharing isn't updating"
@@ -43485,6 +44587,13 @@ msgstr "Tko me može dodati"
 msgid "Who can call"
 msgstr "Tko me može zvati"
 
+#. Accessible label of the select in the send dialog that picks who can claim the gift.
+#. Column heading in the downloaded spreadsheet of gift links. Who can claim each gift, in plain words.
+#: src/features/gift/components/GiftSendModal.tsx
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Who can claim it"
+msgstr ""
+
 #. Review row label for the registration mode.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Who can create an account"
@@ -43624,6 +44733,11 @@ msgstr "Prozori odrezani pri vrhu ili dnu zaslona te usidreni DevTools mogu prik
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Windows default"
 msgstr "Windows – zadani uređaj"
+
+#. Error shown in the Windows desktop app when Windows refuses a passkey prompt because another passkey request is still open on the computer.
+#: src/features/auth/utils/PasskeyErrorMessages.ts
+msgid "Windows is still busy with another passkey request, maybe from another app or a browser tab. Close any open passkey prompt and try again."
+msgstr ""
 
 #. Switch description in the leave-community or leave-group confirmation. Warns that deleting the caller's messages is destructive.
 #: src/features/guild/components/modals/LeaveConfirmModal.tsx
@@ -43998,6 +45112,11 @@ msgstr "Cijeli iznos od {amount} možete dobiti natrag do {date}."
 msgid "You can get the full {amount} back until {date}. This also ends your subscription right away."
 msgstr "Cijeli iznos od {amount} možete dobiti natrag do {date}. Time se vaša pretplata odmah prekida."
 
+#. Shown to listeners on a stage that has not started yet, above the Join stage button.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You can join now and wait."
+msgstr ""
+
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "You can now close this tab and return to the app."
 msgstr "Sada možete zatvoriti ovu karticu i vratiti se u aplikaciju."
@@ -44178,6 +45297,11 @@ msgstr "Dosegli ste maksimalan broj pozadina: {maxBackgroundImages}. Uklonite je
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
 msgid "You can't join this community"
 msgstr "Ne možete se pridružiti ovoj zajednici"
+
+#. Tooltip on the disabled join button of the profile card that shows someone is in a stage channel.
+#: src/features/user/components/profile/VoiceActivityCard.tsx
+msgid "You can't join this stage"
+msgstr ""
 
 #. Label in the user settings voice activity card. Keep the tone plain and specific.
 #: src/features/user/components/profile/VoiceActivityCard.tsx
@@ -44403,6 +45527,21 @@ msgstr "Dosegnuli ste ograničenje od {count, plural, one {# spremljene medijske
 msgid "You have been banned from this community."
 msgstr "Zabranjen vam je pristup ovoj zajednici."
 
+#. Desktop notification when a stage moderator invites you to speak. {channel} is the stage channel name and {topic} the stage topic.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak in {channel} about {topic}."
+msgstr ""
+
+#. Desktop notification when a stage moderator invites you to speak in a stage that has not started yet. {channel} is the stage channel name.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak in {channel}."
+msgstr ""
+
+#. Bar at the top of the app when a stage moderator invited you to speak. Next to it are Accept and Decline buttons.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You have been invited to speak."
+msgstr ""
+
 #: src/features/channel/components/barriers/BarrierComponents.tsx
 msgid "You have blocked {username}. Unblock them to send messages."
 msgstr "Blokirali ste korisnika {username}. Deblokirajte ga kako biste mogli slati poruke."
@@ -44411,6 +45550,11 @@ msgstr "Blokirali ste korisnika {username}. Deblokirajte ga kako biste mogli sla
 #: src/features/app/components/shared/FriendSelector.tsx
 msgid "You have no friends yet"
 msgstr "Još nemate prijatelja"
+
+#. Shown in the gift send dialog when the buyer has no unsent gifts left.
+#: src/features/gift/components/GiftSendModal.tsx
+msgid "You have no gifts ready to send."
+msgstr ""
 
 #. Title of the error modal shown when a self-serve refund is blocked by the cooldown period.
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
@@ -44854,6 +45998,11 @@ msgstr "Prijavljeni ste kao {current}. Želite li se prebaciti na {created}?"
 msgid "You're streaming!"
 msgstr "Prenosite uživo!"
 
+#. Body of the dialog when the last stage moderator on stage disconnects from a live stage.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "You're the last moderator on stage."
+msgstr ""
+
 #: src/features/channel/components/barriers/BarrierComponents.tsx
 msgid "You're timed out. Messaging, reactions, and voice are paused until the timeout expires."
 msgstr "Imate vremensko ograničenje. Slanje poruka, reagiranje i pridruživanje glasovnim kanalima pauzirani su dok vremensko ograničenje ne istekne."
@@ -45173,6 +46322,11 @@ msgstr "Vaš će uređaj zatražiti da spremite ažurirani pristupni ključ za {
 #: src/features/auth/passkey_migration/PasskeyUpdateModal.tsx
 msgid "Your device will ask you to save an updated passkey for {name}. Use the same phone or security key you just used."
 msgstr "Vaš će uređaj zatražiti da spremite ažurirani pristupni ključ za {name}. Upotrijebite isti telefon ili sigurnosni ključ koji ste upravo koristili."
+
+#. Toast shown when raising a hand in a stage fails because the time sent from the device is far in the future.
+#: src/features/voice/commands/StageCommands.ts
+msgid "Your device's clock is set too far ahead. Check its date and time, then raise your hand again."
+msgstr ""
 
 #: src/features/auth/components/pages/VerifyEmailPage.tsx
 msgid "Your email has been verified. You can now sign in to your account."
