@@ -89,6 +89,8 @@ export const CONTENT_I18N_MESSAGES = {
 		'We found content or activity on your account that breaks our rules on protecting children.',
 	'enforcement.lead.community': 'We found content in this community that breaks this rule.',
 	'enforcement.lead.copyright': "We found content from your account that uses someone else's work without permission.",
+	'enforcement.lead.fictional_minor_sexual_content':
+		'We found fictional sexual content from your account, such as drawings, showing characters who are minors or clearly look like children.',
 	'enforcement.lead.fraud':
 		'We found content from your account that tried to trick people out of money, accounts or personal information.',
 	'enforcement.lead.harassment': 'We found messages from your account that harassed or bullied someone.',
@@ -126,6 +128,11 @@ export const CONTENT_I18N_MESSAGES = {
 	'enforcement.profile_field.banner': 'banner',
 	'enforcement.profile_field.bio': 'bio',
 	'enforcement.profile_field.global_name': 'display name',
+	'enforcement.profile_field.guild_avatar': 'community avatar',
+	'enforcement.profile_field.guild_banner': 'community banner',
+	'enforcement.profile_field.guild_bio': 'community bio',
+	'enforcement.profile_field.guild_nick': 'community nickname',
+	'enforcement.profile_field.guild_pronouns': 'community pronouns',
 	'enforcement.profile_field.pronouns': 'pronouns',
 	'enforcement.redress.out_of_court':
 		"If you're in the EU, you can also refer this decision to a certified out-of-court dispute settlement body. The European Commission keeps a [list of these bodies]({url}).",
@@ -137,6 +144,7 @@ export const CONTENT_I18N_MESSAGES = {
 	'enforcement.rule.ban_evasion': 'Evading restrictions',
 	'enforcement.rule.child_safety': 'Child safety',
 	'enforcement.rule.copyright': 'Copyright',
+	'enforcement.rule.fictional_minor_sexual_content': 'Sexual content involving minors in fiction',
 	'enforcement.rule.fraud': 'Scams and fraud',
 	'enforcement.rule.harassment': 'Harassment',
 	'enforcement.rule.harmful_deception': 'Harmful deception',
