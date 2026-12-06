@@ -1201,11 +1201,15 @@ msgstr "{count, plural, =0 {還沒有人在收聽} one {# 人正在收聽} other
 msgid "{count, plural, =1 {Bought {date}} other {# passes, bought {date}}}"
 msgstr "{count, plural, =1 {於 {date} 購買} other {# 張通行證，於 {date} 購買}}"
 
+#: src/features/channel/components/embeds/attachments/CsvAttachmentTablePanel.tsx
+msgid "{count, plural, one {... (# column left)} other {... (# columns left)}}"
+msgstr "{count, plural, other {…（剩餘 # 欄）}}"
+
 #: src/features/channel/components/embeds/attachments/TextualAttachmentPreview.tsx
 msgid "{count, plural, one {... (# line left)} other {... (# lines left)}}"
 msgstr "{count, plural, other {…（剩餘 # 行）}}"
 
-#: src/features/channel/components/embeds/attachments/TextualAttachmentPreview.tsx
+#: src/features/channel/components/embeds/attachments/CsvAttachmentTablePanel.tsx
 msgid "{count, plural, one {... (# row left)} other {... (# rows left)}}"
 msgstr "{count, plural, other {…（剩餘 # 列）}}"
 
@@ -5851,15 +5855,15 @@ msgstr "關於下次更新，儘管問我"
 msgid "Ask to go on stage"
 msgstr "邀請上台"
 
-#. Permission description in the role/permission editor for the Request to Speak permission at community scope. Stage moderators are members who can manage the channel, mute members and move members.
+#. Permission description in the role/permission editor for the Request to Speak permission at community scope. The quoted names are the community-scope permission names, use the same translations as those permission names.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
-msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker."
-msgstr ""
+msgid "Ask to speak in stage channels. Members with the \"Manage channels\", \"Mute members\" and \"Move members\" permissions are stage moderators and decide who becomes a speaker."
+msgstr "在舞台頻道中申請發言。擁有「管理頻道」「將成員靜音」和「移動成員」權限的成員是舞台版主，由他們決定誰可以上台。"
 
-#. Permission description in the channel-scoped permissions editor for the Request to Speak permission.
+#. Permission description in the channel-scoped permissions editor for the Request to Speak permission. The quoted names are the channel-scope permission names, use the same translations as those permission names.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
-msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker."
-msgstr ""
+msgid "Ask to speak in this stage. Members with the \"Manage channel\", \"Mute members\" and \"Move members\" permissions are stage moderators and decide who becomes a speaker."
+msgstr "在此舞台中申請發言。擁有「管理頻道」「將成員靜音」和「移動成員」權限的成員是舞台版主，由他們決定誰可以上台。"
 
 #. Detail next to an uploaded theme asset in the completion list of the quick CSS editor.
 #: src/features/theme_settings/editor/CssCompletions.ts
