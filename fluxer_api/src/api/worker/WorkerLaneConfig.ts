@@ -16,7 +16,7 @@ interface LaneSettings {
 const LANE_CONFIG = {
 	realtime: {
 		consumerName: 'workers_realtime',
-		tasks: ['handleMentions', 'handleMentionChunk'] as const,
+		tasks: ['handleMentions', 'handleMentionChunk', 'mentionFanoutSnapshot'] as const,
 		retiredTasks: [],
 		concurrency: 10,
 		maxAckPending: 50,
@@ -70,6 +70,7 @@ const LANE_CONFIG = {
 			'bulkBanFileShas',
 			'bulkDeleteMessagesForUsers',
 			'drainActivitySpool',
+			'drainProductEventSpool',
 			'syncStageRelays',
 			'liftExpiredGuildInvitePauses',
 			'endExpiredPlannedJoinWaves',
@@ -130,6 +131,8 @@ const LANE_CONFIG = {
 			'operatorPassLabsVisionaryRoleSync',
 			'operatorPassLabsGreeting',
 			'operatorPassLabsDelivery',
+			'mentionGuildRunner',
+			'mentionFanoutReaper',
 		] as const,
 		retiredTasks: ['operatorPassWallAutoApprove', 'operatorPassSaleBroadcast', 'operatorPassVisionaryNotice'],
 		concurrency: 12,

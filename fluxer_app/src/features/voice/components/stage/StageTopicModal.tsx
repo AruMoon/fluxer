@@ -4,10 +4,9 @@ import * as Modal from '@app/features/app/components/dialogs/Modal';
 import {useFormSubmit} from '@app/features/app/hooks/useFormSubmit';
 import Authentication from '@app/features/auth/state/Authentication';
 import type {Channel} from '@app/features/channel/models/Channel';
-import Guilds from '@app/features/guild/state/Guilds';
 import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtils';
-import AppStorage from '@app/features/platform/state/PersistentStorage';
+import AppStorage, {subscribeAppStorageScope} from '@app/features/platform/state/PersistentStorage';
 import {Button} from '@app/features/ui/button/Button';
 import {Checkbox} from '@app/features/ui/checkbox/Checkbox';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
@@ -64,30 +63,16 @@ interface StageTopicFormInputs {
 	notifyEveryone: boolean;
 }
 
-function topicFromChannel(text: string | null | undefined): string {
-	let topic = '';
-	for (const character of (text ?? '').replace(/\s+/g, ' ').trim()) {
-		if (topic.length + character.length > STAGE_LIMITS.TOPIC_MAX) break;
-		topic += character;
+const RETIRED_KEY_PREFIXES = ['StageLastTopic:', 'StageNotifyEveryone:'];
+
+function forgetRetiredKeys(): void {
+	for (const key of AppStorage.keys()) {
+		if (RETIRED_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))) AppStorage.removeItem(key);
 	}
-	return topic.trim();
 }
 
-const NOTIFY_DEFAULT_MAX_MEMBERS = 50_000;
-
-function defaultNotifyEveryone(channel: Channel): boolean {
-	const saved = AppStorage.getItem(notifyKey(channel.id));
-	if (saved !== null) return saved === 'true';
-	return (Guilds.getGuild(channel.guildId ?? '')?.memberCount ?? 0) <= NOTIFY_DEFAULT_MAX_MEMBERS;
-}
-
-function notifyKey(channelId: string): string {
-	return `StageNotifyEveryone:${channelId}`;
-}
-
-function lastTopicKey(channelId: string): string {
-	return `StageLastTopic:${channelId}`;
-}
+forgetRetiredKeys();
+subscribeAppStorageScope(forgetRetiredKeys);
 
 interface StageTopicModalProps {
 	channel: Channel;
@@ -99,19 +84,14 @@ const StageTopicModal = observer(function StageTopicModal({channel, mode}: Stage
 	const currentTopic = StageChannels.getInstance(channel.id)?.topic ?? '';
 	const form = useForm<StageTopicFormInputs>({
 		defaultValues: {
-			topic:
-				mode === 'edit'
-					? currentTopic
-					: topicFromChannel(AppStorage.getItem(lastTopicKey(channel.id)) ?? channel.topic),
-			notifyEveryone: defaultNotifyEveryone(channel),
+			topic: mode === 'edit' ? currentTopic : '',
+			notifyEveryone: false,
 		},
 	});
 	const canNotify = mode === 'start' && canMentionEveryoneInStage(channel);
 	const onSubmit = async (data: StageTopicFormInputs) => {
 		const topic = data.topic.trim();
-		AppStorage.setItem(lastTopicKey(channel.id), topic);
 		if (mode === 'start') {
-			if (canNotify) AppStorage.setItem(notifyKey(channel.id), String(data.notifyEveryone));
 			const options = {topic, sendStartNotification: canNotify && data.notifyEveryone};
 			if (StageStartDraft.isDrafting(channel.id) && channel.guildId) {
 				await StageCommands.startStageFromDraft(channel.guildId, channel.id, options);

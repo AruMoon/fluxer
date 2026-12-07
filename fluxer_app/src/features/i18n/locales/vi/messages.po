@@ -1557,7 +1557,8 @@ msgstr "{count, plural, other {# người đang gọi}}"
 msgid "{count, plural, one {Join video call (# participant)} other {Join video call (# participants)}}"
 msgstr "{count, plural, other {Tham gia cuộc gọi video (# người tham gia)}}"
 
-#: src/features/voice/components/VoiceParticipantTile.tsx
+#. Tooltip on the "Add stream" button. count is how many streams the user is already watching.
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}"
 msgstr "{count, plural, other {Tiếp tục xem # buổi phát và thêm buổi phát này}}"
 
@@ -2330,6 +2331,11 @@ msgstr "{productName} đã phát hiện dấu hiệu tấn công hàng loạt v�
 msgid "{productName} detected a potential raid, so new users can't join right now."
 msgstr "{productName} đã phát hiện dấu hiệu tấn công hàng loạt, vì vậy người dùng mới hiện không thể tham gia."
 
+#. First sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name. Must read the same as the error message for this block.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "{productName} doesn't allow sign-ups or sign-ins from this network."
+msgstr "{productName} không cho phép đăng ký hoặc đăng nhập từ mạng này."
+
 #: src/features/app/components/BootstrapErrorScreen.tsx
 msgid "{productName} failed to start properly. This could be due to corrupted data or a temporary issue."
 msgstr "{productName} đã gặp sự cố khi khởi động. Điều này có thể do dữ liệu bị hỏng hoặc một vấn đề tạm thời."
@@ -2780,17 +2786,29 @@ msgstr "{username} đã bắt đầu một cuộc gọi."
 msgid "{username} started a thread: {threadName}"
 msgstr "{username} đã bắt đầu một luồng: {threadName}"
 
+#. Plain text of the system message posted when a stage starts and the person who started it chose to mention everyone in the community. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage {topic} and mentioned everyone."
+msgstr "{username} đã bắt đầu sân khấu {topic} và nhắc đến mọi người."
+
 #. Plain text of the system message posted when a stage starts. {topic} is the stage topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage {topic}."
-msgstr ""
+msgstr "{username} đã bắt đầu sân khấu {topic}."
+
+#. Plain text of the system message posted when a stage without a topic starts and the person who started it chose to mention everyone in the community.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage and mentioned everyone."
+msgstr "{username} đã bắt đầu sân khấu và nhắc đến mọi người."
 
 #. Plain text of the system message posted when a stage starts without a topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage."
-msgstr ""
+msgstr "{username} đã bắt đầu sân khấu."
 
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -4313,7 +4331,7 @@ msgstr "Thêm nhãn dán"
 msgid "Add sticker form"
 msgstr "Biểu mẫu thêm nhãn dán"
 
-#. Action button on the screen-share hover card. Starts a new local screen share.
+#. Label / aria label of the "Add stream" button on the screen-share tile and hover card. Adds stream to the streams the user is already watching.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Add stream"
 msgstr "Thêm buổi phát"
@@ -12078,8 +12096,10 @@ msgstr "Không thể cập nhật tùy chọn bỏ qua chặn nhắc đến"
 msgid "Couldn't update passkey two-factor authentication"
 msgstr "Không thể cập nhật xác thực hai yếu tố bằng khóa truy cập"
 
+#. Error modal title shown when adding or removing a role on a community member fails.
 #. Error modal title shown when saving role changes fails.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
+#: src/features/member/commands/GuildMemberCommands.ts
 msgid "Couldn't update roles"
 msgstr "Không thể cập nhật vai trò"
 
@@ -16056,11 +16076,6 @@ msgstr "Mã hóa đầu cuối không khả dụng vì có người tham gia cu�
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "End-to-end encryption is unavailable because an unsupported participant is in this voice channel."
 msgstr "Mã hóa đầu cuối không khả dụng vì có người trong kênh thoại này dùng ứng dụng không hỗ trợ."
-
-#. On the stage card at the top of the channel list after the stage ended, in place of the audience count. {time} is the time of day the stage ended, for example 14:05.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Ended at {time}"
-msgstr "Đã kết thúc lúc {time}"
 
 #. Voice stats field label (mobile voice lobby). Shows the voice server endpoint hostname.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
@@ -20164,6 +20179,11 @@ msgstr "Nếu để trống, tab sẽ dùng biểu tượng ứng dụng của b
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, those places show the Fluxer icon."
 msgstr "Nếu để trống, những vị trí đó sẽ hiển thị biểu tượng Fluxer."
+
+#. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "If you need help, email <0>{email}</0>."
+msgstr "Nếu bạn cần trợ giúp, hãy gửi email đến <0>{email}</0>."
 
 #. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -24637,6 +24657,11 @@ msgstr "Âm nhạc"
 msgid "Music is off in streamer mode"
 msgstr "Nhạc bị tắt trong chế độ streamer"
 
+#. Tooltip of the stage music button while the stage is live. The music only plays while people wait for the stage to start, so the button does nothing until the stage ends.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off while the stage is live"
+msgstr "Nhạc bị tắt khi sân khấu đang phát trực tiếp"
+
 #. Tooltip of the stage music button while you are deafened. The button does nothing then, and the music comes back as before when you undeafen.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Music is off while you are deafened"
@@ -25802,7 +25827,9 @@ msgstr "Không có bài viết nào khớp"
 msgid "No mentions yet"
 msgstr "Chưa có lượt nhắc đến nào"
 
+#. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "No microphone found"
 msgstr "Không tìm thấy micrô"
 
@@ -29734,10 +29761,20 @@ msgstr "Mua quà {premiumProductName} cho người khác"
 msgid "Purchase history"
 msgstr "Lịch sử mua hàng"
 
+#. Column heading in the downloaded spreadsheet of gift links. The date and time each gift was bought, in UTC.
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Purchased"
+msgstr "Ngày mua"
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Purchased gifts"
 msgstr "Quà đã mua"
+
+#. Line on a gift in the gift inventory. date is the date and time the gift was bought. Hovering it shows the full date and time with seconds.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Purchased on {date}"
+msgstr "Đã mua vào {date}"
 
 #. Modal body shown on a self-hosted instance when purchases are disabled for the account.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -35612,8 +35649,10 @@ msgstr "Chọn kích thước"
 msgid "Skin tone"
 msgstr "Tông màu da"
 
+#. Button on the date of birth step, shown only when the instance lets people skip it. Closes the step without a date of birth, and it is not shown again.
 #. Creates the private channel without adding anyone in the channel create modal.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
 #: src/features/channel/components/modals/ChannelCreateModal.tsx
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Skip"
@@ -39868,14 +39907,9 @@ msgstr "Yêu cầu đăng nhập này đã hết hạn hoặc bị hủy trong �
 msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
 msgstr ""
 
-#. Shown for a few minutes after a live stage ended: on the stage screen, as the status line of the card at the top of the channel list, and under the stage channel in the channel list.
+#. Shown under the stage channel in the channel list for a few minutes after a live stage ended, and briefly in the voice panel spot when the end disconnected you.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "This stage has ended"
-msgstr ""
-
-#. Shown in the speakers section to people still in a stage channel for a few minutes after the live stage ended.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "This stage has ended."
 msgstr ""
 
 #. Shown in a stage channel when no stage is live. A stage is a live event where a few speakers talk to an audience.
@@ -40332,6 +40366,11 @@ msgstr "Để đăng nhập vào tài khoản này bằng {providerName}, hãy k
 #: src/features/guild/components/modals/GuildOwnershipWarningModal.tsx
 msgid "To transfer ownership, go to {generalSettingsPath} and use the transfer ownership option."
 msgstr "Để chuyển quyền sở hữu, hãy vào {generalSettingsPath} và dùng tùy chọn chuyển quyền sở hữu."
+
+#. Second sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "To use {productName}, connect from another network."
+msgstr "Để sử dụng {productName}, hãy kết nối từ mạng khác."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
@@ -40957,7 +40996,7 @@ msgstr "Tắt buổi phát trên thiết bị"
 msgid "Turn off DMs between members who aren't friends"
 msgstr "Tắt tin nhắn trực tiếp giữa các thành viên không phải là bạn bè"
 
-#. Button and tooltip in the stage call controls and the voice panel that turns off the background music of a stage. The music can play any time you are in a stage. Only affects the person who clicks it, until they leave the stage.
+#. Button and tooltip in the stage call controls and the voice panel that turns off the background music of a stage. The music plays while you wait for the stage to start. Only affects the person who clicks it, until they leave the stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Turn off music"
 msgstr "Tắt nhạc"
@@ -44138,10 +44177,10 @@ msgstr ""
 msgid "We found an existing {premiumProductFullName} subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page."
 msgstr "Chúng tôi đã tìm thấy gói đăng ký {premiumProductFullName} hiện có cho tài khoản này. Hãy quản lý gói này trong cổng thanh toán bảo mật để cập nhật chi tiết thanh toán hoặc kiểm tra trạng thái gia hạn. Nếu bạn vừa thanh toán, vui lòng đợi một phút rồi mở lại trang này."
 
-#. Nagbar body announcing a price cut to people in Brazil who do not have a paid subscription. {premiumProductName} is the short paid product name. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code; never write an amount into the translation. Keep the tone calm and plain.
+#. Nagbar body announcing a price cut to people in one country who do not have a paid subscription. {premiumProductName} is the short paid product name. {country} is a country name already localized by code in the reader's language, so never translate it or write a country into the translation. The name comes in its basic form, so if your language changes country names after a word like in, phrase the sentence so the name can stay as it is. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code, so never write an amount into the translation. Keep the tone calm and plain.
 #: src/features/premium/config/PriceAnnouncementCampaign.ts
-msgid "We lowered the price of {premiumProductName} in Brazil. It is now {monthlyPrice} a month or {yearlyPrice} a year."
-msgstr "Chúng tôi đã giảm giá {premiumProductName} tại Brazil. Giá hiện tại là {monthlyPrice}/tháng hoặc {yearlyPrice}/năm."
+msgid "We lowered the price of {premiumProductName} in {country}. It is now {monthlyPrice} a month or {yearlyPrice} a year."
+msgstr "Chúng tôi đã giảm giá {premiumProductName} tại {country}. Giá hiện tại là {monthlyPrice}/tháng hoặc {yearlyPrice}/năm."
 
 #. Text in the Operator Pass checkout dialog while the app waits for the payment. The payment page opened in the web browser, and the dialog changes by itself when the payment is done. This window means the checkout dialog in the app.
 #: src/features/premium/components/operator_pass/checkout/CheckoutWaitingStage.tsx

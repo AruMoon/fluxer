@@ -18,6 +18,7 @@ import {confirmEmailOwnership} from '@app/api/auth/EmailOwnership';
 import {emailCodesCanBeSent, getEmailCodeAvailability} from '@app/api/auth/services/SudoEmailCode';
 import type {UserRow} from '@app/api/database/types/UserTypes';
 import {emitActivity} from '@app/api/infrastructure/activity/ActivityEvents';
+import {emitProductEvent} from '@app/api/infrastructure/events/ProductEvents';
 import {getCachedAccountIdentityMode} from '@app/api/instance/AccountIdentityModeCache';
 import {getEffectiveVerificationBasis, getEmailDeliveryState} from '@app/api/instance/AccountsConfigCache';
 import type {User} from '@app/api/models/User';
@@ -173,7 +174,7 @@ export async function claimAccount(
 	);
 	const delivery = reused ?? (await sendCode(ctx, {user: updated, email, request, clientIp}));
 	await dispatchUserUpdate(ctx, updated);
-	emitClaimed(updated, password !== undefined);
+	emitClaimed(user, updated, password !== undefined);
 	if (!reused) emitCodeSent(updated.id.toString(), 'claim', email);
 	return {next_step: ClaimAccountNextSteps.CONFIRM_EMAIL, user: mapUserToPrivateResponse(updated), ...delivery};
 }
@@ -198,12 +199,22 @@ async function completeClaim(
 ): Promise<ClaimAccountResponse> {
 	const updated = await ctx.services.users.patchUpsert(params.user.id, params.patch, params.user.toRow());
 	await dispatchUserUpdate(ctx, updated);
-	emitClaimed(updated, params.withPassword);
+	emitClaimed(params.user, updated, params.withPassword);
 	return {next_step: ClaimAccountNextSteps.NONE, user: mapUserToPrivateResponse(updated)};
 }
 
-function emitClaimed(user: User, withPassword: boolean): void {
+function emitClaimed(before: User, user: User, withPassword: boolean): void {
 	void emitActivity('account_claimed', user.id.toString(), {user_id: user.id.toString(), with_password: withPassword});
+	emitProductEvent('user.claimed', {user_id: user.id.toString()});
+	if (user.email === null || before.email?.toLowerCase() === user.email.toLowerCase()) return;
+	void emitActivity('email_changed', user.id.toString(), {
+		user_id: user.id.toString(),
+		new_email: user.email,
+		was_unclaimed: true,
+		has_ever_purchased: user.hasEverPurchased,
+		origin: 'user',
+	});
+	emitProductEvent('user.email.changed', {user_id: user.id.toString(), was_unclaimed: true});
 }
 
 export async function sendEmailVerificationCode(

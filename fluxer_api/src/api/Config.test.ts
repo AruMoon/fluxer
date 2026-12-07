@@ -242,9 +242,10 @@ describe('buildAPIConfigFromMaster trusted callers', () => {
 					'donation:request_link',
 					'donation:manage',
 					'donation:checkout',
+					'donation:checkout_daily',
+					'donation:cancel',
 					'operator_pass:state',
 					'operator_pass:certificate_link',
-					'operator_pass:waitlist_unsubscribe',
 				],
 			},
 		]);

@@ -16,6 +16,7 @@ import type {ChannelRepository} from '@app/api/channel/ChannelRepository';
 import type {MessageRequest, MessageUpdateRequest} from '@app/api/channel/MessageTypes';
 import type {AttachmentUploadTraceRepository} from '@app/api/channel/repositories/message/AttachmentUploadTraceRepository';
 import type {AuthenticatedChannel} from '@app/api/channel/services/AuthenticatedChannel';
+import {takeBulkMentionSlot} from '@app/api/channel/services/message/BulkMentionAdmission';
 import type {CrosspostPropagation} from '@app/api/channel/services/message/CrosspostPropagation';
 import {emitMessageCreated} from '@app/api/channel/services/message/MessageActivity';
 import type {MessageChannelAuthService} from '@app/api/channel/services/message/MessageChannelAuthService';
@@ -47,6 +48,7 @@ import {SYSTEM_USER_ID} from '@app/api/constants/Core';
 import type {MessageAttachment, MessageReference} from '@app/api/database/types/MessageTypes';
 import type {ThreadViewer} from '@app/api/experiment/ChannelThreadsGate';
 import type {FavoriteMemeRepository} from '@app/api/favorite_meme/FavoriteMemeRepository';
+import {emitProductEvent} from '@app/api/infrastructure/events/ProductEvents';
 import type {GatewayChannelMention, IGatewayService} from '@app/api/infrastructure/IGatewayService';
 import type {ISnowflakeService} from '@app/api/infrastructure/ISnowflakeService';
 import type {IStorageService} from '@app/api/infrastructure/IStorageService';
@@ -84,6 +86,7 @@ import {CannotExecuteOnDmError} from '@fluxer/errors/src/domains/core/CannotExec
 import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
 import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
 import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
+import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
 import {SlowmodeRateLimitError} from '@fluxer/errors/src/domains/core/SlowmodeRateLimitError';
 import {NsfwContentAgeRestrictedError} from '@fluxer/errors/src/domains/moderation/NsfwContentAgeRestrictedError';
 import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
@@ -130,6 +133,26 @@ interface SendMentionData {
 
 export class MessageSendService {
 	constructor(private readonly deps: MessageSendServiceDeps) {}
+
+	private async admitBulkMention(
+		guildId: GuildID | null,
+		guild: GuildResponse | null | undefined,
+		mentionData: SendMentionData,
+	): Promise<void> {
+		const isBulk = mentionData.mentionEveryone || mentionData.mentionRoleIds.length > 0;
+		if (guildId === null || !isBulk) return;
+		const memberCount = guild?.member_count ?? guild?.approximate_member_count ?? 0;
+		const result = await takeBulkMentionSlot(this.deps.rateLimitService, guildId, memberCount);
+		if (result === null) return;
+		throw new RateLimitError({
+			retryAfter: result.retryAfter,
+			retryAfterDecimal: result.retryAfterDecimal,
+			limit: result.limit,
+			resetTime: result.resetTime,
+			resetAfterDecimal: result.resetAfterDecimal,
+			scope: 'shared',
+		});
+	}
 
 	private cacheMentionChannels(params: {
 		requestCache: RequestCache;
@@ -845,6 +868,7 @@ export class MessageSendService {
 							isBot: user.isBot,
 						});
 					}
+					if (mentionData) await this.admitBulkMention(channel.guildId, guild, mentionData);
 					const suppressDmRecipientDelivery = dmRecipientId !== null && isDirectDeliverySuppressed(user);
 					const suppressDelivery = suppressDmRecipientDelivery || isContentHidden(user, messageId);
 					const channelHadMessages = channel.lastMessageId !== null;
@@ -962,6 +986,16 @@ export class MessageSendService {
 						delivered: !suppressDelivery,
 						userRepository: this.deps.userRepository,
 					});
+					emitProductEvent(
+						'message.created',
+						{
+							message_id: message.id.toString(),
+							channel_id: channel.id.toString(),
+							guild_id: guild?.id ?? null,
+							author_id: user.id.toString(),
+						},
+						{naturalId: message.id.toString()},
+					);
 					void enqueueDeferredEmbeds().catch((error) => {
 						Logger.warn({error, messageId: messageId.toString()}, 'Failed to enqueue deferred embed extraction');
 					});
@@ -1176,6 +1210,7 @@ export class MessageSendService {
 							mentionEveryone: mentions.mentionsEveryone || mentions.mentionsHere,
 							mentionHere: mentions.mentionsHere,
 						};
+						await this.admitBulkMention(channel.guildId, guild, mentionData);
 					}
 					const attachmentUploadUserId = await attachmentUploadUserIdTask;
 					keepForwardCopies();

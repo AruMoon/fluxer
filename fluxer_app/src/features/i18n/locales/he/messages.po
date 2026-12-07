@@ -1557,7 +1557,8 @@ msgstr "{count, plural, one {בשיחה} two {# בשיחה} other {# בשיחה}
 msgid "{count, plural, one {Join video call (# participant)} other {Join video call (# participants)}}"
 msgstr "{count, plural, one {הצטרפות לשיחת וידאו (משתתף אחד)} two {הצטרפות לשיחת וידאו (# משתתפים)} other {הצטרפות לשיחת וידאו (# משתתפים)}}"
 
-#: src/features/voice/components/VoiceParticipantTile.tsx
+#. Tooltip on the "Add stream" button. count is how many streams the user is already watching.
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "{count, plural, one {Keep watching # stream and add this one} other {Keep watching # streams and add this one}}"
 msgstr "{count, plural, one {המשך צפייה בשידור אחד והוספת השידור הזה} two {המשך צפייה ב-# שידורים והוספת השידור הזה} other {המשך צפייה ב-# שידורים והוספת השידור הזה}}"
 
@@ -2330,6 +2331,11 @@ msgstr "{productName} זיהה פשיטה אפשרית בקהילה זו. ההז
 msgid "{productName} detected a potential raid, so new users can't join right now."
 msgstr "{productName} זיהה פשיטה אפשרית, ולכן משתמשים חדשים לא יכולים להצטרף כרגע."
 
+#. First sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name. Must read the same as the error message for this block.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "{productName} doesn't allow sign-ups or sign-ins from this network."
+msgstr "{productName} לא מאפשר הרשמה או התחברות מהרשת הזו."
+
 #: src/features/app/components/BootstrapErrorScreen.tsx
 msgid "{productName} failed to start properly. This could be due to corrupted data or a temporary issue."
 msgstr "{productName} נכשל בהפעלה תקינה. ייתכן שהדבר נגרם עקב נתונים פגומים או בעיה זמנית."
@@ -2780,17 +2786,29 @@ msgstr "{username} התחיל/ה שיחה."
 msgid "{username} started a thread: {threadName}"
 msgstr "{username} פתח/ה שרשור: {threadName}"
 
+#. Plain text of the system message posted when a stage starts and the person who started it chose to mention everyone in the community. {topic} is the stage topic.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage {topic} and mentioned everyone."
+msgstr "{username} התחיל/ה את הבמה {topic} ואזכר/ה את כולם."
+
 #. Plain text of the system message posted when a stage starts. {topic} is the stage topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage {topic}."
-msgstr ""
+msgstr "{username} התחיל/ה את הבמה {topic}."
+
+#. Plain text of the system message posted when a stage without a topic starts and the person who started it chose to mention everyone in the community.
+#: src/features/messaging/utils/SystemMessageUtils.tsx
+#: src/features/voice/components/stage/StageSystemMessage.tsx
+msgid "{username} started the stage and mentioned everyone."
+msgstr "{username} התחיל/ה את הבמה ואזכר/ה את כולם."
 
 #. Plain text of the system message posted when a stage starts without a topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
 #: src/features/voice/components/stage/StageSystemMessage.tsx
 msgid "{username} started the stage."
-msgstr ""
+msgstr "{username} התחיל/ה את הבמה."
 
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -4313,7 +4331,7 @@ msgstr "הוספת מדבקה"
 msgid "Add sticker form"
 msgstr "טופס הוספת מדבקה"
 
-#. Action button on the screen-share hover card. Starts a new local screen share.
+#. Label / aria label of the "Add stream" button on the screen-share tile and hover card. Adds stream to the streams the user is already watching.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Add stream"
 msgstr "הוספת שידור"
@@ -12078,8 +12096,10 @@ msgstr "לא ניתן היה לעדכן את עקיפת השתקת האזכור�
 msgid "Couldn't update passkey two-factor authentication"
 msgstr "לא ניתן היה לעדכן את האימות הדו-שלבי באמצעות מפתח גישה"
 
+#. Error modal title shown when adding or removing a role on a community member fails.
 #. Error modal title shown when saving role changes fails.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
+#: src/features/member/commands/GuildMemberCommands.ts
 msgid "Couldn't update roles"
 msgstr "לא ניתן היה לעדכן תפקידים"
 
@@ -16056,11 +16076,6 @@ msgstr "הצפנה מקצה לקצה אינה זמינה כי בשיחה יש מ
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "End-to-end encryption is unavailable because an unsupported participant is in this voice channel."
 msgstr "הצפנה מקצה לקצה אינה זמינה כי בערוץ הקולי יש משתתף עם גרסה שאינה נתמכת."
-
-#. On the stage card at the top of the channel list after the stage ended, in place of the audience count. {time} is the time of day the stage ended, for example 14:05.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "Ended at {time}"
-msgstr "הסתיים ב-{time}"
 
 #. Voice stats field label (mobile voice lobby). Shows the voice server endpoint hostname.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
@@ -20164,6 +20179,11 @@ msgstr "אם השדה יישאר ריק, הלשונית תשתמש באייקו�
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, those places show the Fluxer icon."
 msgstr "אם השדה יישאר ריק, יוצג במקומות האלה האייקון של Fluxer."
+
+#. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "If you need help, email <0>{email}</0>."
+msgstr "אם צריך עזרה, אפשר לשלוח אימייל אל <0>{email}</0>."
 
 #. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -24637,6 +24657,11 @@ msgstr "מוזיקה"
 msgid "Music is off in streamer mode"
 msgstr "המוזיקה כבויה במצב שידור"
 
+#. Tooltip of the stage music button while the stage is live. The music only plays while people wait for the stage to start, so the button does nothing until the stage ends.
+#: src/features/voice/utils/StageMessageDescriptors.ts
+msgid "Music is off while the stage is live"
+msgstr "המוזיקה כבויה בזמן שהבמה בשידור חי"
+
 #. Tooltip of the stage music button while you are deafened. The button does nothing then, and the music comes back as before when you undeafen.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Music is off while you are deafened"
@@ -25802,7 +25827,9 @@ msgstr "לא נמצאו פוסטים תואמים"
 msgid "No mentions yet"
 msgstr "אין אזכורים עדיין"
 
+#. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
+#: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "No microphone found"
 msgstr "לא נמצא מיקרופון"
 
@@ -29734,10 +29761,20 @@ msgstr "רכישת מתנות {premiumProductName} עבור מישהו אחר"
 msgid "Purchase history"
 msgstr "היסטוריית רכישות"
 
+#. Column heading in the downloaded spreadsheet of gift links. The date and time each gift was bought, in UTC.
+#: src/features/gift/utils/GiftLinkExport.ts
+msgid "Purchased"
+msgstr "תאריך רכישה"
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Purchased gifts"
 msgstr "מתנות שנרכשו"
+
+#. Line on a gift in the gift inventory. date is the date and time the gift was bought. Hovering it shows the full date and time with seconds.
+#: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
+msgid "Purchased on {date}"
+msgstr "נרכש ב-{date}"
 
 #. Modal body shown on a self-hosted instance when purchases are disabled for the account.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -35612,8 +35649,10 @@ msgstr "בחירת גודל"
 msgid "Skin tone"
 msgstr "גוון עור"
 
+#. Button on the date of birth step, shown only when the instance lets people skip it. Closes the step without a date of birth, and it is not shown again.
 #. Creates the private channel without adding anyone in the channel create modal.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
 #: src/features/channel/components/modals/ChannelCreateModal.tsx
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Skip"
@@ -39868,14 +39907,9 @@ msgstr "בקשת ההתחברות הזו פגה או בוטלה באפליקצי
 msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
 msgstr ""
 
-#. Shown for a few minutes after a live stage ended: on the stage screen, as the status line of the card at the top of the channel list, and under the stage channel in the channel list.
+#. Shown under the stage channel in the channel list for a few minutes after a live stage ended, and briefly in the voice panel spot when the end disconnected you.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "This stage has ended"
-msgstr ""
-
-#. Shown in the speakers section to people still in a stage channel for a few minutes after the live stage ended.
-#: src/features/voice/utils/StageMessageDescriptors.ts
-msgid "This stage has ended."
 msgstr ""
 
 #. Shown in a stage channel when no stage is live. A stage is a live event where a few speakers talk to an audience.
@@ -40332,6 +40366,11 @@ msgstr "כדי להתחבר לחשבון הזה עם {providerName}, יש לחב
 #: src/features/guild/components/modals/GuildOwnershipWarningModal.tsx
 msgid "To transfer ownership, go to {generalSettingsPath} and use the transfer ownership option."
 msgstr "כדי להעביר בעלות, יש לעבור אל {generalSettingsPath} ולהשתמש באפשרות העברת הבעלות."
+
+#. Second sentence of the network blocked screen when the network is on a list of networks the instance does not accept. productName is the app name.
+#: src/features/auth/flow/AccountRestrictionScreen.tsx
+msgid "To use {productName}, connect from another network."
+msgstr "כדי להשתמש ב-{productName}, יש לעבור לרשת אחרת."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
@@ -40957,7 +40996,7 @@ msgstr "כיבוי השידור מהמכשיר"
 msgid "Turn off DMs between members who aren't friends"
 msgstr "כיבוי הודעות פרטיות בין חברי קהילה שאינם חברים"
 
-#. Button and tooltip in the stage call controls and the voice panel that turns off the background music of a stage. The music can play any time you are in a stage. Only affects the person who clicks it, until they leave the stage.
+#. Button and tooltip in the stage call controls and the voice panel that turns off the background music of a stage. The music plays while you wait for the stage to start. Only affects the person who clicks it, until they leave the stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Turn off music"
 msgstr "כיבוי מוזיקה"
@@ -44138,10 +44177,10 @@ msgstr ""
 msgid "We found an existing {premiumProductFullName} subscription for this account. Manage it in the secure billing portal to update payment details or check renewal status. If you just paid, wait a minute and reopen this page."
 msgstr "מצאנו מנוי קיים ל-{premiumProductFullName} בחשבון הזה. אפשר לנהל אותו בפורטל החיוב המאובטח כדי לעדכן פרטי תשלום או לבדוק את סטטוס החידוש. אם שילמת זה עתה, יש להמתין דקה ולפתוח מחדש את הדף הזה."
 
-#. Nagbar body announcing a price cut to people in Brazil who do not have a paid subscription. {premiumProductName} is the short paid product name. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code; never write an amount into the translation. Keep the tone calm and plain.
+#. Nagbar body announcing a price cut to people in one country who do not have a paid subscription. {premiumProductName} is the short paid product name. {country} is a country name already localized by code in the reader's language, so never translate it or write a country into the translation. The name comes in its basic form, so if your language changes country names after a word like in, phrase the sentence so the name can stay as it is. {monthlyPrice} and {yearlyPrice} are currency amounts already formatted and localized by code, so never write an amount into the translation. Keep the tone calm and plain.
 #: src/features/premium/config/PriceAnnouncementCampaign.ts
-msgid "We lowered the price of {premiumProductName} in Brazil. It is now {monthlyPrice} a month or {yearlyPrice} a year."
-msgstr "הורדנו את המחיר של {premiumProductName} בברזיל. כעת הוא עולה {monthlyPrice} לחודש או {yearlyPrice} לשנה."
+msgid "We lowered the price of {premiumProductName} in {country}. It is now {monthlyPrice} a month or {yearlyPrice} a year."
+msgstr "הורדנו את המחיר של {premiumProductName} ב{country}. כעת הוא עולה {monthlyPrice} לחודש או {yearlyPrice} לשנה."
 
 #. Text in the Operator Pass checkout dialog while the app waits for the payment. The payment page opened in the web browser, and the dialog changes by itself when the payment is done. This window means the checkout dialog in the app.
 #: src/features/premium/components/operator_pass/checkout/CheckoutWaitingStage.tsx
