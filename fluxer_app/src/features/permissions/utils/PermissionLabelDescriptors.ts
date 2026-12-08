@@ -492,15 +492,30 @@ const REQUEST_TO_SPEAK_DESCRIPTOR = msg({
 });
 const REQUEST_TO_SPEAK_PERMISSION_DESCRIPTION_DESCRIPTOR = msg({
 	message:
-		'Ask to speak in stage channels. Members with the "Manage channels", "Mute members" and "Move members" permissions are stage moderators and decide who becomes a speaker.',
+		'Ask to speak in stage channels. Stage moderators decide who becomes a speaker. Members with "Moderate stage", or with "Manage channels", "Mute members" and "Move members" together, are stage moderators.',
 	comment:
-		'Permission description in the role/permission editor for the Request to Speak permission at community scope. The quoted names are the community-scope permission names, use the same translations as those permission names.',
+		'Permission description in the role/permission editor for the Request to Speak permission at community scope. The quoted names "Moderate stage", "Manage channels", "Mute members" and "Move members" are community-scope permission names. Reuse the translations of those permission names.',
 });
 const REQUEST_TO_SPEAK_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR = msg({
 	message:
-		'Ask to speak in this stage. Members with the "Manage channel", "Mute members" and "Move members" permissions are stage moderators and decide who becomes a speaker.',
+		'Ask to speak in this stage. Stage moderators decide who becomes a speaker. Members with "Moderate stage", or with "Manage channel", "Mute members" and "Move members" together, are stage moderators.',
 	comment:
-		'Permission description in the channel-scoped permissions editor for the Request to Speak permission. The quoted names are the channel-scope permission names, use the same translations as those permission names.',
+		'Permission description in the channel-scoped permissions editor for the Request to Speak permission. The quoted names "Moderate stage", "Manage channel", "Mute members" and "Move members" are channel-scope permission names. Reuse the translations of those permission names.',
+});
+const MODERATE_STAGE_DESCRIPTOR = msg({
+	message: 'Moderate stage',
+	comment:
+		'Permission name: makes a member a stage moderator, who decides who speaks in a stage channel and can start or end the stage. A stage channel is a voice channel where a few speakers talk and everyone else listens.',
+});
+const MODERATE_STAGE_PERMISSION_DESCRIPTION_DESCRIPTOR = msg({
+	message:
+		'Lets members invite speakers, move speakers back to the audience, change the topic and start or end the stage in stage channels. Does not let them edit or delete channels.',
+	comment: 'Permission description in the role/permission editor for the Moderate stage permission at community scope.',
+});
+const MODERATE_STAGE_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR = msg({
+	message:
+		'Lets members invite speakers, move speakers back to the audience, change the topic and start or end this stage. Does not let them edit or delete the channel.',
+	comment: 'Permission description in the channel-scoped permissions editor for the Moderate stage permission.',
 });
 const STAGE_PERMISSIONS_CATEGORY_DESCRIPTOR = msg({
 	message: 'Stage',
@@ -624,6 +639,7 @@ const PERMISSION_TITLE_DESCRIPTORS = new Map<bigint, MessageDescriptor>([
 	[Permissions.MOVE_MEMBERS, MOVE_MEMBERS_DESCRIPTOR],
 	[Permissions.UPDATE_RTC_REGION, SET_VOICE_REGION_DESCRIPTOR],
 	[Permissions.REQUEST_TO_SPEAK, REQUEST_TO_SPEAK_DESCRIPTOR],
+	[Permissions.MODERATE_STAGE, MODERATE_STAGE_DESCRIPTOR],
 ]);
 const PERMISSION_DESCRIPTION_DESCRIPTORS = new Map<bigint, MessageDescriptor>([
 	[ThreadPermissionFlags.MANAGE_THREADS, MANAGE_THREADS_PERMISSION_DESCRIPTION_DESCRIPTOR],
@@ -668,6 +684,7 @@ const PERMISSION_DESCRIPTION_DESCRIPTORS = new Map<bigint, MessageDescriptor>([
 	[Permissions.MOVE_MEMBERS, MOVE_MEMBERS_PERMISSION_DESCRIPTION_DESCRIPTOR],
 	[Permissions.UPDATE_RTC_REGION, SET_VOICE_REGION_GUILD_PERMISSION_DESCRIPTION_DESCRIPTOR],
 	[Permissions.REQUEST_TO_SPEAK, REQUEST_TO_SPEAK_PERMISSION_DESCRIPTION_DESCRIPTOR],
+	[Permissions.MODERATE_STAGE, MODERATE_STAGE_PERMISSION_DESCRIPTION_DESCRIPTOR],
 ]);
 const CHANNEL_PERMISSION_TITLE_OVERRIDES = new Map<bigint, MessageDescriptor>([
 	[Permissions.MANAGE_CHANNELS, MANAGE_CHANNEL_DESCRIPTOR],
@@ -707,6 +724,7 @@ const CHANNEL_PERMISSION_DESCRIPTION_OVERRIDES = new Map<bigint, MessageDescript
 	[Permissions.MOVE_MEMBERS, MOVE_MEMBERS_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR],
 	[Permissions.UPDATE_RTC_REGION, SET_VOICE_REGION_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR],
 	[Permissions.REQUEST_TO_SPEAK, REQUEST_TO_SPEAK_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR],
+	[Permissions.MODERATE_STAGE, MODERATE_STAGE_CHANNEL_PERMISSION_DESCRIPTION_DESCRIPTOR],
 ]);
 
 export function getPermissionTitleDescriptor(

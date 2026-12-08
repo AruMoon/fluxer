@@ -381,6 +381,16 @@ class StageChannels {
 		};
 	}
 
+	hasModeratorHere(guildId: string, channelId: string): boolean {
+		const selfId = Users.getCurrentUser()?.id;
+		for (const voiceState of Object.values(VoiceRuntime.getAllVoiceStatesInChannel(guildId, channelId))) {
+			if (voiceState.user_id && voiceState.user_id !== selfId && isChannelModerator(voiceState.user_id, channelId)) {
+				return true;
+			}
+		}
+		return this.getAudienceView(channelId)?.items.some((row) => row?.moderator && row.userId !== selfId) ?? false;
+	}
+
 	isAudienceListed(channelId: string, connectionId: string): boolean {
 		const list = this.audienceLists.get(channelId);
 		return list?.fresh === true && list.items.some((row) => row?.connectionId === connectionId);
@@ -458,7 +468,11 @@ class StageChannels {
 	}
 
 	getStageCounts(guildId: string | null | undefined, channelId: string | null | undefined): StageCountsView {
-		return {speakers: this.getSpeakerCount(guildId, channelId), listeners: this.getListenerCount(channelId)};
+		const listeners = this.getListenerCount(channelId);
+		return {
+			speakers: this.getSpeakerCount(guildId, channelId),
+			listeners: channelId ? StageStartDraft.listeners(channelId, listeners) : listeners,
+		};
 	}
 
 	handleGatewayReady(supported: boolean, guilds: ReadonlyArray<GuildReadyData>): void {

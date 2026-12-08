@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {checkAdminSessionToken} from '@app/api/admin/AdminAccessGate';
 import {type AdminAuditAttribution, runWithAdminAuditAttribution} from '@app/api/admin/AdminAuditAttribution';
 import {isOperatorRequest, readOperatorClient, readOperatorHostUser} from '@app/api/admin/operator/OperatorRequests';
 import {createApplicationID, createUserID} from '@app/api/BrandedTypes';
@@ -32,7 +33,7 @@ function getAdminTokenType(ctx: Context<HonoEnv>): AdminAuthTokenType {
 	if (tokenType === 'bearer' || tokenType === 'session' || tokenType === 'admin_api_key') {
 		return tokenType;
 	}
-	if (tokenType === 'operator' && isOperatorRequest(ctx.req.raw)) {
+	if (tokenType === 'operator' && isOperatorRequest(ctx)) {
 		return tokenType;
 	}
 	throw new UnauthorizedError();
@@ -117,6 +118,7 @@ function requireAdminAccess(requiredACLs: ReadonlyArray<string>) {
 		const adminUser = ctx.get('user');
 		if (!adminUser) throw new UnauthorizedError();
 		const tokenType = getAdminTokenType(ctx);
+		checkAdminSessionToken(ctx, adminUser.id, tokenType);
 		if (tokenType === 'bearer') {
 			ensureBearerIsBuiltInAdminApplication(ctx);
 		}

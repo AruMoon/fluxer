@@ -58,7 +58,7 @@ pub fn route(run: Run, env: Env, update: Update) -> Result(Run, Nil) {
         Some(conn) ->
           case model.listener(run.state, conn) {
             Some(#(channel, found)) if found.user == user ->
-              Ok(leave(run, env, channel, found, True))
+              Ok(leave(run, env, channel, found, True, model.Departed))
             _ -> Error(Nil)
           }
         None ->
@@ -69,7 +69,7 @@ pub fn route(run: Run, env: Env, update: Update) -> Result(Run, Nil) {
             [] -> Error(Nil)
             mine ->
               list.fold(mine, run, fn(acc, pair) {
-                leave(acc, env, pair.0, pair.1, True)
+                leave(acc, env, pair.0, pair.1, True, model.Departed)
               })
               |> forward(update)
               |> Ok
@@ -82,7 +82,7 @@ pub fn route(run: Run, env: Env, update: Update) -> Result(Run, Nil) {
           case option.then(update.connection_id, model.listener(run.state, _)) {
             Some(#(from, found)) if found.user == user ->
               run
-              |> leave(env, from, found, True)
+              |> leave(env, from, found, True, model.Departed)
               |> forward(Update(..update, connection_id: None))
               |> Ok
             _ -> Error(Nil)
@@ -134,7 +134,7 @@ fn existing(
       self_flags(run, env, channel, found, update)
     Some(#(current, found)), _ if found.user == user ->
       run
-      |> leave(env, current, found, True)
+      |> leave(env, current, found, True, model.Departed)
       |> fresh(env, Update(..update, connection_id: None), channel)
     Some(_), _ ->
       reject(
@@ -236,7 +236,7 @@ fn drop_user(run: Run, env: Env, channel: ChannelId, user: UserId) -> Run {
     dict.get(aud.by_user, user)
     |> result.try(dict.get(aud.listeners, _))
   {
-    Ok(found) -> leave(run, env, channel, found, True)
+    Ok(found) -> leave(run, env, channel, found, True, model.Dropped)
     Error(Nil) -> run
   }
 }
@@ -441,10 +441,7 @@ fn capacity(
         env,
         user,
         channel,
-        permissions.has(
-          stage_env.permissions_of(env, user, channel),
-          permissions.MoveMembers,
-        ),
+        bypasses_capacity(stage_env.permissions_of(env, user, channel)),
       )
   }
 }
@@ -1019,6 +1016,7 @@ pub fn leave(
   channel: ChannelId,
   found: Listener,
   force: Bool,
+  departure: model.Departure,
 ) -> Run {
   case force {
     True -> spawn_disconnect(env, channel, [found])
@@ -1026,9 +1024,11 @@ pub fn leave(
   }
   let aud = stage_env.audience(run, env, channel)
   let #(aud, removed) = model.drop_listener(aud, found.connection)
-  let aud = case found.request {
-    NoRequest -> aud
-    request ->
+  let aud = case departure, found.request {
+    model.Departed, _ ->
+      Audience(..aud, recent: dict.delete(aud.recent, found.user))
+    model.Dropped, NoRequest -> aud
+    model.Dropped, request ->
       Audience(
         ..aud,
         recent: dict.insert(
@@ -1113,4 +1113,9 @@ pub fn sweep_recent(aud: Audience, now: Int) -> Audience {
       now - recent.left_at < recent_ttl_ms
     }),
   )
+}
+
+fn bypasses_capacity(granted: permissions.Permissions) -> Bool {
+  permissions.has(granted, permissions.MoveMembers)
+  || permissions.is_stage_moderator(granted)
 }

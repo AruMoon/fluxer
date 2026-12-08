@@ -14,6 +14,7 @@ import {
 } from '@fluxer/config/src/EndpointDerivation';
 import {
 	ACCOUNT_IDENTITY_MODE_NAMES,
+	ADMIN_ACCESS_MODE_NAMES,
 	CACHE_PURGE_ADAPTER_NAMES,
 	KV_MODE_NAMES,
 	type MasterConfig,
@@ -150,6 +151,11 @@ function defaultConfig(): MasterConfig {
 				app_origin_aliases: [],
 				discovery_public_endpoint: '',
 				discovery_transport_endpoint: '',
+				admin_access: {
+					session_tokens: 'allow',
+					api_key_max_days: 0,
+					service_api_key_ids: [],
+				},
 				storage_change_feed: {
 					enabled: false,
 					stream: 'STORAGE_CHANGES',
@@ -179,6 +185,7 @@ function defaultConfig(): MasterConfig {
 			admin: {
 				secret_key_base: '',
 				oauth_client_secret: '',
+				session_ttl_hours: 168,
 				sso: {
 					issuer: '',
 					client_id: '',
@@ -533,6 +540,14 @@ function assertIntegerInRange(value: unknown, envName: string, min: number, max:
 	}
 }
 
+function validateAdminApiKeyLimits(config: MasterConfig): void {
+	const {api_key_max_days, service_api_key_ids} = config.services.api.admin_access;
+	assertIntegerInRange(api_key_max_days, 'FLUXER_API_ADMIN_KEY_MAX_DAYS', 0, 365);
+	if (!Array.isArray(service_api_key_ids) || service_api_key_ids.some((id) => !/^[1-9][0-9]{0,19}$/.test(id))) {
+		throw new Error('FLUXER_API_ADMIN_SERVICE_KEY_IDS must be admin API key IDs separated by commas');
+	}
+}
+
 function validateApiMetricsPort(config: MasterConfig): void {
 	const metricsPort = config.services.api.metrics_port;
 	if (metricsPort === undefined) {
@@ -824,7 +839,7 @@ function normalizeAgePolicyRegions(regions: Array<string> | undefined, envName: 
 	for (const region of normalized) {
 		if (!AGE_POLICY_REGION_PATTERN.test(region)) {
 			throw new Error(
-				`${envName} entry ${JSON.stringify(region)} must be a country code such as GB or a country and region code such as US-MS`,
+				`${envName} entry ${JSON.stringify(region)} must be a country code such as GB or a country and region code such as US-CA`,
 			);
 		}
 	}
@@ -900,6 +915,12 @@ function normalizeConfig(config: MasterConfig): MasterConfig {
 	}
 	assertOneOf(config.integrations.search.engine, ['elasticsearch', 'meilisearch', 'none'], 'FLUXER_SEARCH_ENGINE');
 	assertOneOf(config.integrations.cache_purge.adapter, CACHE_PURGE_ADAPTER_NAMES, 'FLUXER_CACHE_PURGE_ADAPTER');
+	assertOneOf(
+		config.services.api.admin_access.session_tokens,
+		ADMIN_ACCESS_MODE_NAMES,
+		'FLUXER_API_ADMIN_SESSION_TOKENS',
+	);
+	validateAdminApiKeyLimits(config);
 	if (config.instance.tag_style !== null) {
 		assertOneOf(config.instance.tag_style, TAG_STYLE_NAMES, 'FLUXER_TAG_STYLE');
 	}
@@ -951,6 +972,7 @@ function normalizeConfig(config: MasterConfig): MasterConfig {
 	validateAttachmentUrlSecrets(config.services.media_proxy.attachment_urls.secrets_base64);
 	requireString(config.services.admin.secret_key_base, 'FLUXER_ADMIN_SECRET_KEY_BASE');
 	requireString(config.services.admin.oauth_client_secret, 'FLUXER_ADMIN_OAUTH_CLIENT_SECRET');
+	assertIntegerInRange(config.services.admin.session_ttl_hours, 'FLUXER_ADMIN_SESSION_TTL_HOURS', 1, 168);
 	requireString(config.services.gateway.rpc_auth_token, 'FLUXER_GATEWAY_RPC_AUTH_TOKEN');
 	return config;
 }
